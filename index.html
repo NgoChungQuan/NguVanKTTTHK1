@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9H06 · Tổ ong ôn tập Văn 9</title>
+<meta name="claude:search" content="Website ôn tập Ngữ Văn lớp 9 cuối học kì I theo chủ đề tổ ong màu cam vàng. Học sinh chọn một ô mật để xem giảng nhanh, làm bài luyện tập tương tác có giải thích, và lật thẻ kĩ năng (flashcard). Gồm truyện thơ Nôm, điển tích điển cố, đoạn văn phân tích nhân vật, bài văn nghị luận, tu từ, từ Hán Việt, câu và cách dẫn, đề luyện tổng hợp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ấm áp, cổ vũ, như một người anh chị khóa trên giảng bài – rõ ràng, không rườm rà
+   IDEA: một tổ ong; mỗi chủ đề là một ô mật, học xong thì ô "đầy mật"
+   PICTURE: tổ ong lục giác nổi lên từ dưới; intro 9H06 với các ô sáp ghép lại
+   COLOUR and TYPE: mật ong #FFB627, cam #F7931E, cam đậm #E8650C trên nền sáp ong; Baloo 2 + Be Vietnam Pro
+   LAYOUT: menu = tổ ong ở giữa; trang chủ đề = thanh trên + 3 thẻ tab (Giảng nhanh / Luyện tập / Thẻ kĩ năng) */
+:root{color-scheme:light;--bg:#FFF9EA;--paper:#FFFFFF;--paper2:#FFF6DE;--ink:#3D2507;--mut:#87632F;--line:#F7DE9E;--honey:#FFC233;--amber:#FFA41B;--orange:#F27F0C;--deep:#C45A08;--ok:#1E8A52;--okbg:#E7F8ED;--bad:#D2452B;--badbg:#FFEDE7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,h4{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ========== INTRO ========== -->
+<style>
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#FFFDF3 0%,#FFEDB5 45%,#FFD06A 100%);overflow:hidden;transition:opacity .9s ease,visibility .9s;cursor:pointer}
+#intro.out{opacity:0;visibility:hidden}
+#intro svg.comb{position:absolute;inset:0;width:100%;height:100%}
+#intro .c{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.2,.9,.3,1.3) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.logo{position:relative;text-align:center;color:#6B3600}
+.logo .badge{width:clamp(170px,38vw,260px);aspect-ratio:1/1.1547;margin:0 auto;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#FFD15C,#F7931E 55%,#C9510A);animation:badge 1s .3s cubic-bezier(.2,.9,.3,1.25) both;box-shadow:0 0 80px rgba(247,147,30,.55)}
+.logo .badge span{font:800 clamp(52px,12vw,84px)/1 "Baloo 2",sans-serif;color:#fff;letter-spacing:-.02em;text-shadow:0 4px 0 #C45A08}
+@keyframes badge{from{opacity:0;transform:translateY(40px) scale(.6) rotate(-30deg)}to{opacity:1;transform:none}}
+.logo p{margin:18px 0 0;font:600 clamp(16px,3.6vw,21px)/1.3 "Baloo 2",sans-serif;opacity:0;animation:fadeUp .7s 1.1s forwards}
+.logo small{display:block;margin-top:10px;font-size:13px;color:#A0661E;opacity:0;animation:fadeUp .7s 1.8s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.drip{position:absolute;left:50%;top:calc(50% + clamp(85px,19vw,130px) - 30px);width:16px;height:0;margin-left:30px;background:#F7931E;border-radius:0 0 10px 10px;animation:drip 1.3s 1.2s ease-in forwards}
+@keyframes drip{to{height:46px}}
+</style>
+<div id="intro" role="button" aria-label="Bỏ qua phần giới thiệu" tabindex="0">
+  <svg class="comb" id="combSvg" aria-hidden="true"></svg>
+  <div class="logo">
+    <div class="badge"><span>9H06</span></div>
+    <p>Tổ ong ôn tập Ngữ Văn 9 · Cuối học kì I</p>
+    <small>Chạm để vào ngay</small>
+  </div>
+</div>
+
+<!-- ========== MENU ========== -->
+<style>
+#menu{position:relative;overflow:hidden;min-height:100vh;padding:clamp(28px,4vw,52px) max(4vw,14px) 48px;background-color:#FFFBF0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%23F7931E' stroke-opacity='.10' stroke-width='2'/%3E%3C/svg%3E")}
+.mhead,#hive,.mfoot{position:relative;z-index:1}
+.mhead{max-width:900px;margin:0 auto;text-align:center}
+.para{position:absolute;inset:0;pointer-events:none;z-index:0}
+.para span{position:absolute;will-change:transform;transition:transform .25s ease-out}
+.para svg{display:block;width:100%;height:auto;animation:drift 7s ease-in-out infinite}
+.para span:nth-child(2n) svg{animation-duration:9s;animation-delay:-3s}
+@keyframes drift{50%{transform:translateY(-14px) rotate(8deg)}}
+#hive{transition:transform .3s ease-out}
+.mhead .bee{width:64px;height:64px;margin:0 auto 6px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.mhead h1{font-size:clamp(32px,6vw,50px);font-weight:800;color:var(--ink)}
+.mhead h1 b{color:var(--orange)}
+.mhead p{margin:6px auto 0;color:var(--mut);max-width:560px}
+.total{max-width:420px;margin:18px auto 0;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
+.bar{flex:1;height:12px;border-radius:99px;background:var(--paper2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--honey),var(--orange));border-radius:99px;transition:width .8s}
+#hive{margin:44px auto 16px;display:flex;flex-direction:column;align-items:center}
+.row{display:flex;gap:var(--g)}
+.row+.row{margin-top:calc(var(--hh)*-.25 + var(--g)*.866)}
+.cell{width:var(--hw);height:var(--hh);opacity:0}
+#menu.go .cell{animation:floatUp .85s cubic-bezier(.2,.9,.3,1.15) forwards;animation-delay:calc(var(--i)*95ms + 150ms)}
+@keyframes floatUp{0%{opacity:0;transform:translateY(120px) scale(.85)}70%{opacity:1}100%{opacity:1;transform:none}}
+.hx{position:relative;width:100%;height:100%;border:0;padding:0;background:none;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:transform .25s,filter .25s}
+.hx::before{content:"";position:absolute;inset:0;background:linear-gradient(170deg,#FFA41B,#E8730C)}
+.hx .in{position:absolute;inset:7px;clip-path:inherit;background:linear-gradient(165deg,#FFF1BE,#FFD35A 50%,#FFBA2E);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18% 14%;text-align:center;color:#3A1A00}
+.cell:nth-child(3n+2) .hx .in{background:linear-gradient(165deg,#FFE7B0,#FFC04D 50%,#FFA52E)}
+.hx svg{width:30%;height:auto;flex:none}
+.hx .t{font:700 clamp(15px,1.9vw,19px)/1.15 "Baloo 2",sans-serif}
+.hx .s{font-size:13px;font-weight:600;opacity:.8}
+.hx:hover,.hx:focus-visible{transform:translateY(-8px) scale(1.06);filter:drop-shadow(0 14px 18px rgba(196,90,8,.3))}
+.hx:focus-visible{outline:none;filter:drop-shadow(0 0 0 3px #3A1A00) brightness(1.08)}
+.hx .full{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;background:#3A1A00;color:#FFD15C;padding:1px 8px;border-radius:99px}
+.mfoot{max-width:640px;margin:26px auto 0;text-align:center;font-size:13px;color:var(--mut)}
+.mfoot button{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 16px;margin-top:10px;font-size:13px;min-height:40px}
+</style>
+<main id="menu" class="hidden">
+  <div class="para" id="para" aria-hidden="true"></div>
+  <div class="mhead">
+    <svg class="bee" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="22" cy="20" rx="12" ry="8" fill="#fff" fill-opacity=".85" stroke="#B4470A" stroke-width="2" transform="rotate(-25 22 20)"/><ellipse cx="40" cy="18" rx="12" ry="8" fill="#fff" fill-opacity=".85" stroke="#B4470A" stroke-width="2" transform="rotate(20 40 18)"/><ellipse cx="32" cy="38" rx="18" ry="14" fill="#FFB627" stroke="#3A1A00" stroke-width="2.5"/><path d="M24 26v24M32 24v28M40 26v24" stroke="#3A1A00" stroke-width="4"/><circle cx="48" cy="34" r="2.2" fill="#3A1A00"/><path d="M14 40l-6 2" stroke="#3A1A00" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <h1>Tổ ong ôn tập <b>Văn 9</b></h1>
+    <p>Chọn một ô mật để học. Mỗi ô có <b>giảng nhanh</b>, <b>bài luyện tương tác</b> có giải thích và <b>thẻ kĩ năng</b> lật hai mặt.</p>
+    <div class="total"><span>Mật đã lấy</span><div class="bar"><i id="totBar"></i></div><b id="totTxt">0%</b></div>
+  </div>
+  <div id="hive" aria-label="Các chủ đề ôn tập"></div>
+  <div class="mfoot">Nội dung tóm lược từ tài liệu ôn tập HKI của lớp. Ngữ liệu luyện tập được chọn mới (không trùng đề ôn), đáp án mang tính gợi ý – em diễn đạt theo cách riêng vẫn được điểm.<br><button id="resetAll" type="button">Xoá tiến độ đã lưu</button></div>
+</main>
+
+<!-- ========== TOPIC ========== -->
+<style>
+#topic{min-height:100vh}
+.tbar{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,#FFDA6B,#FFC23D);color:#4A2600;box-shadow:0 6px 20px rgba(196,90,8,.18)}
+.tbar .wrap{max-width:1000px;margin:0 auto;padding:10px max(4vw,14px);display:flex;align-items:center;gap:12px}
+.home{flex:none;width:46px;height:52px;border:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#fff;color:var(--orange);display:grid;place-items:center}
+.home svg{width:20px}
+.tbar h2{font-size:clamp(20px,3.6vw,28px);font-weight:800;flex:1}
+.tbar .pg{font-size:13px;font-weight:700;background:#fff;color:var(--deep);padding:4px 12px;border-radius:99px;white-space:nowrap}
+.tabs{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px) 10px;display:flex;gap:8px}
+@media(max-width:480px){.tab{padding:6px 8px;font-size:13.5px;flex:1;white-space:nowrap}.fnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fnav .btn{padding:8px 4px;font-size:13.5px}}
+.tab{border:2px solid rgba(120,60,0,.25);background:rgba(255,255,255,.45);border-radius:99px;padding:6px 18px;font-weight:700;font-size:15px;min-height:42px;color:#5A2E00}
+.tab[aria-selected=true]{background:#fff;border-color:#fff;color:var(--deep);box-shadow:0 3px 10px rgba(196,90,8,.25)}
+.pane{max-width:980px;margin:0 auto;padding:clamp(26px,4vw,44px) max(4vw,16px) 80px;animation:fadeUp .4s}
+.lead{font-size:17.5px;line-height:1.7;color:var(--ink);margin:0 0 32px;padding:20px 24px;background:linear-gradient(120deg,#FFF1C4,#FFFBEE);border-radius:22px;border:1px solid var(--line)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3.6vw,36px);margin-bottom:32px;line-height:1.75;box-shadow:0 6px 24px rgba(240,170,40,.10)}
+.box h3{font-size:clamp(21px,2.6vw,25px);font-weight:800;color:var(--deep);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.box h3::before{content:"";flex:none;width:22px;height:25px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,var(--honey),var(--orange))}
+.box h4{font-size:18px;margin:20px 0 8px;color:var(--deep)}
+.box p{margin:12px 0}.box ul,.box ol{margin:12px 0;padding-left:24px}.box li{margin:9px 0}
+.box>*:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-bottom:32px}
+.grid2 .box{margin:0}
+.verse{margin:18px 0;padding:16px 22px;border-left:5px solid var(--honey);background:var(--paper2);border-radius:0 12px 12px 0;font-style:italic;white-space:pre-line;line-height:1.75}
+.verse cite{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:4px}
+.note{font-size:14px;color:var(--mut)}
+.tip{display:flex;gap:14px;align-items:flex-start;background:#FFF6DC;border-radius:18px;padding:16px 18px;margin:14px 0;line-height:1.7}
+.tip b.k{flex:none;font:800 13px/1 "Baloo 2";background:var(--orange);color:#fff;padding:5px 9px;border-radius:99px;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(odd){background:#FFFBF0}
+th{font-family:"Baloo 2";font-size:16px;color:var(--deep)}
+td.n{text-align:right;white-space:nowrap;font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--honey);color:#3A1A00;white-space:nowrap}
+.model{background:#FFFBEF;border:2px dashed var(--honey);border-radius:18px;padding:18px 22px;margin-top:16px;line-height:1.75}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:700;color:var(--deep)}.stack td:empty{display:none}}
+</style>
+<!-- practice + flashcards -->
+<style>
+.q{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3.4vw,32px);box-shadow:0 8px 28px rgba(240,170,40,.14)}
+.stage{max-width:780px;margin:0 auto}
+.qin-r{animation:qinR .45s cubic-bezier(.2,.9,.3,1.1)}.qin-l{animation:qinL .45s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes qinR{from{opacity:0;transform:translateX(48px)}}@keyframes qinL{from{opacity:0;transform:translateX(-48px)}}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 6px;margin:18px auto 2px;padding-top:14px;border-top:2px dashed var(--line)}
+.slot{position:relative;width:40px;height:46px;border:0;padding:0;background:#F1C96A;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.slot span{position:absolute;inset:3px;clip-path:inherit;background:#FFFBF0;display:grid;place-items:center;font:800 14px/1 "Baloo 2",sans-serif;color:#B07A2A}
+.slot.cur{background:var(--orange)}.slot.cur span{background:#FFF1C6;color:var(--deep)}
+.slot.ok span{background:linear-gradient(160deg,#FFE58A,#FFB21E);color:#5A2E00}
+.slot.done span{background:linear-gradient(160deg,#FFEFB8,#FFD066);color:#5A2E00}
+.slot.no span{background:#FFE4DC;color:var(--bad)}
+.slot.land{animation:land .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes land{40%{transform:scale(1.4)}}
+.slotcap{text-align:center;font-size:13px;color:var(--mut);margin-bottom:6px}
+.fly{position:fixed;left:0;top:0;z-index:60;width:84px;height:97px;pointer-events:none}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn.pulse{animation:pulse 1.1s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 3px 0 #C45A08,0 0 0 8px rgba(255,194,51,.35)}}
+.btn:disabled{opacity:.4;cursor:default}
+.sum{text-align:center}.sum .big{font:800 clamp(40px,8vw,60px)/1 "Baloo 2";color:var(--deep);margin:10px 0}
+.sum .acts{justify-content:center}
+.q .qh{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.q .num{font:800 14px/1 "Baloo 2";background:var(--orange);color:#fff;padding:7px 12px;border-radius:99px}
+.q .kind{font-size:12.5px;font-weight:700;color:var(--deep)}
+.q .qt{font-weight:600;font-size:17.5px;line-height:1.65}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt,.chip{border:2px solid var(--line);background:var(--paper2);border-radius:14px;padding:10px 14px;text-align:left;min-height:46px;font-size:15.5px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled),.chip:hover:not(:disabled){border-color:var(--amber)}
+.chip{border-radius:16px;padding:8px 14px;min-height:42px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip.on{background:var(--honey);border-color:var(--orange);color:#3A1A00;font-weight:600}
+.opt.right,.chip.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong,.chip.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled,.chip:disabled{cursor:default;opacity:1}
+.ans{min-height:56px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.ans:empty::before{content:"Chạm vào các ý bên dưới theo đúng thứ tự…";color:var(--mut);font-size:14px;padding:6px}
+.ans .chip{border-radius:12px;text-align:left}
+.ans .chip::before{content:attr(data-n) ". ";font-weight:800;color:var(--deep)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.mrow{grid-template-columns:1fr}}
+select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper2);border:2px solid var(--line);border-radius:12px;padding:9px 10px;width:100%}
+select{min-height:46px}
+textarea{min-height:130px;resize:vertical;line-height:1.6}
+select.right{border-color:var(--ok)}select.wrong{border-color:var(--bad)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:99px;padding:10px 18px;min-height:44px;font-weight:700;background:linear-gradient(180deg,var(--honey),var(--amber));color:#3A1A00;box-shadow:0 3px 0 #B4470A}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #B4470A}
+.btn.ghost{background:transparent;border:2px solid var(--line);box-shadow:none;color:var(--ink)}
+.fb{margin-top:12px;border-radius:14px;padding:12px 14px;font-size:15px;animation:fadeUp .3s}
+.fb.ok{background:var(--okbg);border-left:5px solid var(--ok)}
+.fb.no{background:var(--badbg);border-left:5px solid var(--bad)}
+.fb.info{background:var(--paper2);border-left:5px solid var(--amber)}
+.fb b.h{display:block;font-family:"Baloo 2";font-size:17px;margin-bottom:2px}
+.checks{margin-top:10px;display:grid;gap:6px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--paper2);cursor:pointer;font-size:15px}
+.checks input{width:20px;height:20px;accent-color:var(--orange);flex:none;margin-top:2px}
+.checks .pt{margin-left:auto;font-weight:700;white-space:nowrap;color:var(--deep)}
+.self{font-weight:700;margin-top:8px}
+.wcount{font-size:13px;color:var(--mut);margin-top:4px}
+/* flashcards */
+.deck{max-width:640px;margin:0 auto}
+.fc{perspective:1400px;height:clamp(380px,62vh,480px);cursor:pointer;margin-top:8px}
+.fc .inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+.fc.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;padding:clamp(20px,4vw,34px);display:flex;flex-direction:column;overflow:auto;text-align:center}
+.fin{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ill{width:clamp(100px,22vw,160px);margin:0 auto 6px}.ill.sm{width:clamp(74px,16vw,96px)}.ill svg{display:block;width:100%;height:auto}
+.front{background:linear-gradient(160deg,#FFF3C4,#FFD45E 60%,#FFC038);color:#4A2600;box-shadow:0 12px 32px rgba(240,160,30,.3)}
+.front .lbl,.back .lbl{font:800 13px/1 "Baloo 2";letter-spacing:.02em;opacity:.8;margin-bottom:12px}
+.front .ft{font:700 clamp(19px,3.4vw,25px)/1.3 "Baloo 2",sans-serif}
+.front .hint{margin-top:16px;font-size:13px;opacity:.75}
+.back{background:linear-gradient(165deg,#FFFFFF,#FFF6DA);border:3px solid var(--honey);transform:rotateY(180deg);font-size:16.5px;line-height:1.7;color:var(--ink);box-shadow:0 12px 32px rgba(240,160,30,.22)}
+.back .lbl{color:var(--deep)}
+.bk{max-width:46ch}
+.bk ul{display:inline-block;text-align:left;padding-left:20px;margin:4px 0}
+.fnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.fnav .ct{font-weight:700;color:var(--mut)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.dots i{width:12px;height:13.8px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--line)}
+.dots i.k{background:var(--honey)}.dots i.cur{outline:0;transform:scale(1.35);background:var(--orange)}
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:2px solid var(--honey);color:var(--deep);border-radius:22px;padding:14px 20px;margin-bottom:22px;max-width:780px;margin-inline:auto}
+.timer b{font:800 30px/1 "Baloo 2";font-variant-numeric:tabular-nums;min-width:4.2ch}
+.timer .btn{min-height:40px;padding:6px 14px}
+</style>
+<section id="topic" class="hidden">
+  <div class="tbar">
+    <div class="wrap">
+      <button class="home" id="backBtn" type="button" aria-label="Về tổ ong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 id="tTitle"></h2>
+      <span class="pg" id="tProg"></span>
+    </div>
+    <div class="tabs" role="tablist"><span class="tabInd" id="tabInd" aria-hidden="true"></span>
+      <button class="tab" role="tab" data-tab="lesson" type="button">Giảng nhanh</button>
+      <button class="tab" role="tab" data-tab="prac" type="button">Luyện tập</button>
+      <button class="tab" role="tab" data-tab="cards" type="button">Thẻ kĩ năng</button>
+    </div>
+  </div>
+  <div id="pane" class="pane"></div>
+</section>
+
+<!-- ========== CREDITS ========== -->
+<style>
+.credBtn{position:fixed;right:clamp(14px,2.5vw,26px);bottom:clamp(14px,2.5vw,26px);z-index:40;width:54px;height:54px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#FFE58A,#FFB21E 60%,#F27F0C);color:#5A2E00;display:grid;place-items:center;box-shadow:0 8px 22px rgba(196,90,8,.35);transition:transform .45s var(--spring),box-shadow .35s}
+.credBtn svg{width:24px;height:24px;transition:transform .6s var(--spring)}
+.credBtn:hover{transform:scale(1.14);box-shadow:0 12px 28px rgba(196,90,8,.45)}.credBtn:hover svg{transform:rotate(72deg)}
+.credBtn::after{content:"Credits";position:absolute;right:62px;white-space:nowrap;font:700 13px/1 "Baloo 2",sans-serif;background:#fff;color:var(--deep);padding:7px 11px;border-radius:99px;box-shadow:0 4px 12px rgba(196,90,8,.18);opacity:0;transform:translateX(8px);transition:opacity .3s,transform .4s var(--spring);pointer-events:none}
+.credBtn:hover::after{opacity:1;transform:none}
+#intro:not(.out)~.credBtn{opacity:0;pointer-events:none}
+.credWrap{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(255,236,190,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+.credWrap.open{opacity:1;visibility:visible}
+.cred{position:relative;width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(170deg,#FFFFFF,#FFF4D4);border:3px solid var(--honey);border-radius:32px;padding:clamp(24px,4vw,40px) clamp(18px,4vw,40px) clamp(26px,4vw,40px);text-align:center;box-shadow:0 30px 70px rgba(196,90,8,.3);transform:translateY(40px) scale(.9);transition:transform .6s var(--spring)}
+.credWrap.open .cred{transform:none}
+.cred .bee2{width:64px;margin:0 auto 4px;animation:bob 3s ease-in-out infinite}
+.cred h3{font:800 clamp(26px,4.5vw,34px)/1.1 "Baloo 2",sans-serif;color:var(--ink)}
+.cred h3 b{color:var(--orange)}
+.cred .subt{color:var(--mut);font-size:15px;margin:6px 0 4px}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin-top:26px}
+.mem{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(24px) scale(.85)}
+.mem:nth-child(even){margin-top:46px}
+.credWrap.open .mem{animation:memIn .75s var(--spring) forwards;animation-delay:calc(var(--k)*120ms + 200ms)}
+@keyframes memIn{to{opacity:1;transform:none}}
+.av{position:relative;width:96px;height:110px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#FFA41B,#E8730C);display:grid;place-items:center;transition:transform .5s var(--spring)}
+.av span{position:absolute;inset:5px;clip-path:inherit;background:linear-gradient(160deg,#FFF1BE,#FFD35A 55%,#FFBA2E);display:grid;place-items:center;font:800 40px/1 "Baloo 2",sans-serif;color:#7A3A00}
+.mem:hover .av{transform:scale(1.1) rotate(-6deg)}
+.mem .nm{font:700 18px/1.2 "Baloo 2",sans-serif;color:var(--ink)}
+.mem .cl{font:700 12.5px/1 "Be Vietnam Pro",sans-serif;background:var(--orange);color:#fff;padding:5px 11px;border-radius:99px}
+.credX{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--deep);display:grid;place-items:center;transition:transform .4s var(--spring)}
+.credX:hover{transform:rotate(90deg) scale(1.08)}.credX svg{width:18px}
+.cred .foot{margin-top:26px;font-size:13px;color:var(--mut)}
+@media(max-width:420px){.team{gap:14px 10px}.av{width:80px;height:92px}.av span{font-size:32px}.mem .nm{font-size:16px}.mem:nth-child(even){margin-top:34px}}
+</style>
+<button class="credBtn" id="credBtn" type="button" aria-label="Xem credits – nhóm thực hiện" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg></button>
+<div class="credWrap" id="credWrap" role="dialog" aria-modal="true" aria-labelledby="credT" aria-hidden="true">
+  <div class="cred">
+    <button class="credX" id="credX" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <svg class="bee2" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="22" cy="20" rx="12" ry="8" fill="#E8F6FF" stroke="#7FB4D8" stroke-width="2" transform="rotate(-25 22 20)"/><ellipse cx="40" cy="18" rx="12" ry="8" fill="#E8F6FF" stroke="#7FB4D8" stroke-width="2" transform="rotate(20 40 18)"/><ellipse cx="32" cy="38" rx="18" ry="14" fill="#FFC233" stroke="#5A2E00" stroke-width="2.5"/><path d="M24 26v24M32 24v28M40 26v24" stroke="#5A2E00" stroke-width="4"/><circle cx="48" cy="34" r="2.2" fill="#5A2E00"/></svg>
+    <h3 id="credT">Những chú ong <b>9H06</b></h3>
+    <p class="subt">Nhóm thực hiện website ôn tập Ngữ Văn 9</p>
+    <div class="team" id="team"></div>
+    <p class="foot">Chúc cả lớp ôn tập thật tốt và đạt điểm cao!</p>
+  </div>
+</div>
+
+<style>
+/* ---------- motion layer ---------- */
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+html{scroll-behavior:smooth}
+#menu.wide .mhead{max-width:540px}
+#hive.spread{display:block;position:relative;margin-inline:auto;pointer-events:none}
+#hive.spread .cell{position:absolute;pointer-events:auto;width:var(--hw);height:var(--hh)}
+.px{width:100%;height:100%;transition:transform .7s var(--ease);will-change:transform}
+.bob{width:100%;height:100%;animation:idle 6s ease-in-out infinite;animation-delay:calc(var(--i)*-.73s)}
+@keyframes idle{50%{transform:translateY(-9px)}}
+#menu.go .cell{animation:floatUp 1s var(--spring) forwards;animation-delay:calc(var(--i)*90ms + 120ms)}
+@keyframes floatUp{0%{opacity:0;transform:translateY(140px) scale(.7) rotate(-8deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+.hx{transition:transform .55s var(--spring),filter .5s var(--ease)}
+.hx:hover,.hx:focus-visible{transform:scale(1.13);filter:drop-shadow(0 20px 26px rgba(196,90,8,.3)) brightness(1.04)}
+.hx:focus-visible{outline:none}
+.hx:active{transform:scale(1.03);transition-duration:.15s}
+.hx svg,.hx .t,.hx .s{transition:transform .55s var(--spring)}
+.hx:hover svg{transform:translateY(-4px) scale(1.18) rotate(-7deg)}
+.hx:hover .t{transform:translateY(-2px)}
+.hx .in{overflow:hidden}
+.hx .in::after{content:"";position:absolute;inset:-30%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%);transform:translateX(-110%);transition:transform .9s var(--ease);pointer-events:none}
+.hx:hover .in::after{transform:translateX(110%)}
+.hx.picked{transform:scale(1.3)!important;filter:brightness(1.1) drop-shadow(0 24px 30px rgba(196,90,8,.35));transition:transform .4s var(--ease)}
+#menu.leaving{animation:menuOut .43s var(--ease) forwards}
+@keyframes menuOut{to{opacity:0;transform:scale(1.03);filter:blur(6px)}}
+.bar i{background:linear-gradient(90deg,var(--honey),var(--orange),var(--honey));background-size:200% 100%;animation:shim 3s linear infinite;transition:width 1.2s var(--ease)}
+@keyframes shim{to{background-position:-200% 0}}
+#topic.enter .tbar{animation:dropIn .6s var(--ease)}
+@keyframes dropIn{from{transform:translateY(-100%)}}
+.pane{animation:paneIn .55s var(--ease)}
+@keyframes paneIn{from{opacity:0;transform:translateY(18px)}}
+.home{transition:transform .45s var(--spring),box-shadow .3s}
+.home:hover{transform:scale(1.14) translateX(-2px)}
+.home svg{transition:transform .45s var(--spring)}.home:hover svg{transform:translateX(-3px)}
+.tabs{position:relative}
+.tabInd{position:absolute;left:0;top:0;border-radius:99px;background:#fff;box-shadow:0 4px 12px rgba(196,90,8,.25);transition:left .5s var(--spring),width .5s var(--spring),top .3s var(--ease)}
+.tab{position:relative;overflow:hidden;transition:color .3s,transform .35s var(--spring),background .3s}
+.tab[aria-selected=true]{background:transparent;border-color:transparent;box-shadow:none}
+.tab:hover{transform:translateY(-2px)}
+.btn{position:relative;overflow:hidden;transition:transform .4s var(--spring),box-shadow .35s var(--ease),filter .3s,opacity .3s}
+.btn:hover:not(:disabled){transform:translateY(-3px) scale(1.04);filter:brightness(1.05)}
+.btn:active:not(:disabled){transform:translateY(1px) scale(.97);transition-duration:.12s}
+.opt,.chip{position:relative;overflow:hidden;transition:transform .4s var(--spring),border-color .25s,background .3s,box-shadow .35s var(--ease)}
+.opt:hover:not(:disabled),.chip:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 10px 22px rgba(240,160,30,.2)}
+.opt.right,.chip.right{animation:pop .55s var(--spring)}
+.opt.wrong,.chip.wrong,select.wrong{animation:shake .45s var(--ease)}
+.chip.on{animation:pop .4s var(--spring)}
+@keyframes pop{40%{transform:scale(1.045)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.fb{animation:fbIn .55s var(--spring)}
+@keyframes fbIn{from{opacity:0;transform:translateY(12px) scale(.97)}}
+select,textarea{transition:border-color .3s,box-shadow .3s}
+select:focus,textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,194,51,.3)}
+.checks label{transition:background .25s,transform .3s var(--spring)}.checks label:hover{background:#FFEFC2;transform:translateX(3px)}
+.slot{transition:transform .35s var(--spring),background .3s}.slot:hover{transform:scale(1.18)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .65s var(--ease) forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.rv{opacity:0;transform:translateY(30px)}
+.rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.fc .inner{transform:translateY(var(--ly,0px)) rotateY(var(--ry,0deg));transition:transform .8s var(--spring)}
+.fc.flip .inner{--ry:180deg;transform:translateY(var(--ly,0px)) rotateY(var(--ry))}
+.fc:hover{--ly:-8px}
+.fc.swapR{animation:cardR .55s var(--ease)}.fc.swapL{animation:cardL .55s var(--ease)}
+@keyframes cardR{from{opacity:0;transform:translateX(60px) rotate(4deg)}}@keyframes cardL{from{opacity:0;transform:translateX(-60px) rotate(-4deg)}}
+.dots i{transition:transform .35s var(--spring),background .3s}
+.ill svg{transition:transform .6s var(--spring)}.fc:hover .ill svg{transform:scale(1.06) rotate(-3deg)}
+.para span{transition:transform .6s var(--ease)}
+</style>
+<script>
+{
+/* ---------- tiny helpers ---------- */
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('9h06:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('9h06:'+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const V=(txt,src)=>`<div class="verse">${txt.trim()}${src?`<cite>${src}</cite>`:''}</div>`;
+const TIP=(k,t)=>`<div class="tip"><b class="k">${k}</b><div>${t}</div></div>`;
+
+/* ---------- icons ---------- */
+const IC={
+map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+book:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/>',
+key:'<circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M16 16l2-2M18 18l2-2"/>',
+pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
+spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+han:'<text x="12" y="18" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor" stroke="none" font-family="serif">漢</text>',
+quote:'<path d="M5 17c0-5 2-8 5-9M14 17c0-5 2-8 5-9"/><circle cx="7" cy="16" r="2"/><circle cx="16" cy="16" r="2"/>',
+clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>'};
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+
+/* ---------- shared verse snippets (Truyện Kiều – Nguyễn Du; Lục Vân Tiên – Nguyễn Đình Chiểu) ---------- */
+const LVT_CUOP=V(`Vân Tiên ghé lại bên đàng,
+Bẻ cây làm gậy nhằm làng xông vô.
+Kêu rằng: “Bớ đảng hung đồ,
+Chớ quen làm thói hồ đồ hại dân.”
+Phong Lai mặt đỏ phừng phừng:
+“Thằng nào dám tới lẫy lừng vào đây?
+Trước gây việc dữ tại mầy,
+Truyền quân bốn phía phủ vây bịt bùng.”
+Vân Tiên tả đột hữu xông,
+Khác nào Triệu Tử phá vòng Đương Dương.`,'(Nguyễn Đình Chiểu, Lục Vân Tiên)');
+const LVT_ON=V(`“Làm ơn há dễ trông người trả ơn.
+Nay đà rõ đặng nguồn cơn,
+Nào ai tính thiệt so hơn làm gì.
+Nhớ câu kiến nghĩa bất vi,
+Làm người thế ấy cũng phi anh hùng.”`,'(Lời Vân Tiên đáp khi Nguyệt Nga muốn đền ơn – Lục Vân Tiên)');
+const TK_BAOAN=V(`Nàng rằng: “Nghĩa nặng nghìn non,
+Lâm Tri người cũ chàng còn nhớ không?
+Sâm Thương chẳng vẹn chữ tòng,
+Tại ai, há dám phụ lòng cố nhân?
+Gấm trăm cuốn, bạc nghìn cân,
+Tạ lòng dễ xứng, báo ân gọi là.`,'(Nguyễn Du, Truyện Kiều – Kiều báo ân Thúc Sinh)');
+const TK_LNB=`Trước lầu Ngưng Bích khóa xuân,
+Vẻ non xa tấm trăng gần ở chung.
+Bốn bề bát ngát xa trông,
+Cát vàng cồn nọ bụi hồng dặm kia.
+Bẽ bàng mây sớm đèn khuya,
+Nửa tình nửa cảnh như chia tấm lòng.
+Tưởng người dưới nguyệt chén đồng,
+Tin sương luống những rày trông mai chờ.
+Bên trời góc bể bơ vơ,
+Tấm son gột rửa bao giờ cho phai.
+Xót người tựa cửa hôm mai,
+Quạt nồng ấp lạnh những ai đó giờ?
+Sân Lai cách mấy nắng mưa,
+Có khi gốc tử đã vừa người ôm.`;
+
+/* ================= TOPICS ================= */
+const T=[
+/* 1 ----------------------------------------------------------- */
+{id:'de-thi',name:'Bản đồ đề thi',sub:'Cấu trúc & mẹo',ic:'map',
+lesson:`<p class="lead">Biết đề hỏi gì, chấm gì là đã nắm chắc một nửa số điểm. Đề cuối kì làm trong <b>90 phút</b>, ngữ liệu là <b>trích đoạn truyện thơ Nôm ngoài SGK</b> của <i>Truyện Kiều</i> (Nguyễn Du) hoặc <i>Lục Vân Tiên</i> (Nguyễn Đình Chiểu).</p>
+<div class="box"><h3>Cấu trúc đề & cách chấm</h3>
+<table class="stack"><thead><tr><th>Câu</th><th>Đề hỏi</th><th>Chấm gì</th><th>Điểm</th></tr></thead><tbody>
+<tr><td>Đọc hiểu 1</td><td>Nhận biết đặc trưng truyện thơ Nôm (đề tài, cốt truyện, nhân vật, lời thoại…)</td><td>Đúng ý = 0,5. Thiếu câu dẫn −0,25</td><td class="n">0,5</td></tr>
+<tr><td>Đọc hiểu 2</td><td>Nhận biết đặc trưng (thường: chỉ ra lời thoại / chi tiết)</td><td>Như câu 1</td><td class="n">0,5</td></tr>
+<tr><td>Đọc hiểu 3</td><td>Chỉ ra & phân tích tác dụng điển tích, điển cố</td><td>Chỉ ra 0,25 · tác dụng nội dung 0,5 · tác dụng diễn đạt 0,25</td><td class="n">1,0</td></tr>
+<tr><td>Đọc hiểu 4</td><td>Đoạn văn 5–7 câu phân tích 1 đặc điểm nhân vật</td><td>Hình thức 0,5 · nêu đặc điểm 0,5 · bằng chứng 0,5 · phân tích 0,5</td><td class="n">2,0</td></tr>
+<tr><td>Làm văn</td><td>Bài nghị luận phân tích chủ đề + nghệ thuật của <b>chính văn bản đọc hiểu</b></td><td>Yêu cầu chung 1,0 · triển khai 4,0 · diễn đạt, sáng tạo 1,0</td><td class="n">6,0</td></tr>
+</tbody></table></div>
+<div class="box"><h3>5 luật vàng khi làm bài</h3>
+${TIP('1','<b>Luôn viết câu dẫn.</b> Thiếu câu dẫn mất 0,25 điểm mỗi câu đọc hiểu. Câu dẫn = lặp lại ý của câu hỏi thành câu trả lời hoàn chỉnh.<br><span class="note">Hỏi: “Câu thơ X là lời của ai?” → Trả lời: “Câu thơ “X” là lời của nhân vật …”.</span>')}
+${TIP('2','<b>Đọc phần lược dẫn và chú thích trước.</b> Chú thích thường giải nghĩa sẵn điển cố – đó chính là “chìa khoá” cho câu 3.')}
+${TIP('3','<b>Trích thơ phải để trong ngoặc kép</b> và chép đúng chính tả. Bằng chứng sai chữ dễ bị trừ điểm.')}
+${TIP('4','<b>Đếm câu cho đoạn văn câu 4:</b> đúng 5–7 câu, viết liền một đoạn, chỉ bàn <b>một</b> nét tính cách.')}
+${TIP('5','<b>Đọc hiểu là bản nháp của làm văn.</b> Ý ở câu 3 (điển cố) và câu 4 (nhân vật) có thể phát triển thành lí lẽ trong bài văn.')}
+</div>
+<div class="box"><h3>Gợi ý chia 90 phút</h3>
+<table class="stack"><thead><tr><th>Việc</th><th>Thời gian</th></tr></thead><tbody>
+<tr><td>Đọc lược dẫn, chú thích, đoạn thơ; gạch chân lời thoại, điển cố, từ ngữ đắt</td><td class="n">5 phút</td></tr>
+<tr><td>Câu 1 – 2 – 3</td><td class="n">12 phút</td></tr>
+<tr><td>Câu 4 (đoạn văn)</td><td class="n">13 phút</td></tr>
+<tr><td>Lập dàn ý bài văn</td><td class="n">10 phút</td></tr>
+<tr><td>Viết bài văn</td><td class="n">45 phút</td></tr>
+<tr><td>Soát lỗi chính tả, câu dẫn, ngoặc kép</td><td class="n">5 phút</td></tr>
+</tbody></table></div>`,
+prac:[
+{t:'mc',q:'Đề hỏi: “Chỉ ra nhân vật chính của đoạn trích.” Câu trả lời nào được <b>trọn điểm</b>?',o:['Thúy Kiều.','Nhân vật chính của đoạn trích là Thúy Kiều.','Là nàng Kiều ạ.','Kiều – Nguyễn Du.'],a:1,w:'Chỉ câu B có <b>câu dẫn</b>: lặp lại vấn đề của câu hỏi (“nhân vật chính của đoạn trích”) rồi mới nêu đáp án. Các câu còn lại đúng ý nhưng sẽ bị trừ 0,25 điểm.'},
+{t:'mc',q:'Câu 3 (điển tích, điển cố) có 1,0 điểm. Phần nào chiếm <b>nhiều điểm nhất</b>?',o:['Chỉ ra điển cố','Phân tích tác dụng trong việc thể hiện nội dung','Phân tích tác dụng trong cách diễn đạt','Chép lại cả đoạn thơ'],a:1,w:'Tác dụng về nội dung được 0,5 điểm – gấp đôi phần chỉ ra (0,25) và phần diễn đạt (0,25). Đừng chỉ gọi tên điển cố rồi dừng!'},
+{t:'multi',q:'Câu 1 và câu 2 thường hỏi về những <b>đặc trưng nào</b> của truyện thơ Nôm? (Chọn tất cả ý đúng)',o:['Đề tài','Cốt truyện','Số liệu thống kê','Nhân vật','Lời thoại','Luận điểm của người viết'],a:[0,1,3,4],w:'Đặc trưng truyện thơ Nôm gồm đề tài, cốt truyện, nhân vật, lời thoại (và thể thơ, ngôn ngữ). “Số liệu”, “luận điểm” là đặc điểm của văn bản thông tin / nghị luận.'},
+{t:'order',q:'Sắp xếp các bước làm bài theo thứ tự hợp lí nhất.',o:['Đọc lược dẫn và chú thích','Đọc kĩ đoạn thơ, gạch chân lời thoại và điển cố','Làm các câu đọc hiểu 1 → 4','Lập dàn ý cho bài văn','Viết bài văn','Soát lỗi và kiểm tra câu dẫn'],w:'Đọc chú thích trước giúp hiểu đúng đoạn thơ; làm đọc hiểu trước vì đó là “nguyên liệu” cho bài văn; luôn chừa thời gian soát lỗi.'},
+{t:'mc',q:'Phần Làm văn (6,0 điểm) yêu cầu phân tích văn bản nào?',o:['Một bài thơ bất kì đã học','Chính văn bản ở phần Đọc hiểu','Toàn bộ tác phẩm Truyện Kiều','Một vấn đề xã hội'],a:1,w:'Đề yêu cầu phân tích chủ đề và nét đặc sắc nghệ thuật của <b>văn bản ở phần Đọc hiểu</b>. Vì vậy làm tốt phần đọc hiểu là đã có sẵn ý cho bài văn.'},
+{t:'mc',q:'Trong phần triển khai bài văn (4,0 điểm), luận điểm nào có điểm <b>cao nhất</b>?',o:['Tóm tắt vị trí đoạn trích (0,5)','Phân tích chủ đề (1,5)','Phân tích hình thức nghệ thuật (2,0)','Liên hệ thực tiễn'],a:2,w:'Luận điểm nghệ thuật được 2,0 điểm: cần nêu ít nhất <b>2 nét đặc sắc</b>, có bằng chứng và phân tích tác dụng. Nhiều bạn chỉ viết về nội dung nên mất điểm phần này.'}
+],
+cards:[
+['Câu dẫn là gì? Vì sao phải có?','Là câu trả lời lặp lại ý của câu hỏi rồi mới nêu đáp án.<br>Thiếu câu dẫn: <b>−0,25 điểm</b> mỗi câu đọc hiểu.<br><i>VD: “Lời thoại của Thúy Kiều trong đoạn trích là câu thơ: “…”.”</i>'],
+['Câu 3 – 1,0 điểm chia thế nào?','<ul><li>Chỉ ra điển cố: 0,25</li><li>Tác dụng thể hiện nội dung: 0,5</li><li>Tác dụng diễn đạt: 0,25</li></ul>'],
+['Câu 4 – đoạn văn 2,0 điểm chấm những gì?','<ul><li>Hình thức đoạn, 5–7 câu: 0,25</li><li>Diễn đạt rõ, dưới 3 lỗi: 0,25</li><li>Nêu đặc điểm nhân vật rõ: 0,5</li><li>Có bằng chứng phù hợp: 0,5</li><li>Phân tích bằng chứng thuyết phục: 0,5</li></ul>'],
+['Bài văn 6,0 điểm gồm mấy phần chấm?','<ul><li>Yêu cầu chung (vấn đề, bố cục, MB–KB): 1,0</li><li>Triển khai: tóm tắt vị trí 0,5 + chủ đề 1,5 + nghệ thuật 2,0</li><li>Diễn đạt, sáng tạo (chính tả, liên kết, so sánh mở rộng, liên hệ): 1,0</li></ul>'],
+['Ngữ liệu đề thi lấy từ đâu?','Trích đoạn <b>ngoài SGK</b> của <i>Truyện Kiều</i> (Nguyễn Du) và <i>Lục Vân Tiên</i> (Nguyễn Đình Chiểu). Vì vậy cần nắm chắc <b>kĩ năng</b>, không học thuộc một đoạn cố định.'],
+['Thứ tự đọc đề hiệu quả?','Lược dẫn → chú thích → đoạn thơ → câu hỏi. Vừa đọc vừa gạch chân: lời thoại (sau chữ “rằng”), điển cố (có chú thích), từ ngữ gợi tâm trạng.']
+]},
+
+/* 2 ----------------------------------------------------------- */
+{id:'tho-nom',name:'Truyện thơ Nôm',sub:'Đặc trưng thể loại',ic:'book',
+lesson:`<p class="lead">Truyện thơ Nôm là tác phẩm <b>tự sự bằng thơ</b> (chủ yếu thể lục bát), viết bằng chữ Nôm, phát triển mạnh ở thế kỉ XVIII – XIX. Có truyện thơ Nôm <b>bác học</b> (của tác giả trí thức, như <i>Truyện Kiều</i>) và <b>bình dân</b> (phần lớn khuyết danh, như <i>Tống Trân – Cúc Hoa</i>).</p>
+<div class="box"><h3>Bảng đặc trưng – học thuộc bảng này</h3>
+<table class="stack"><thead><tr><th>Đặc trưng</th><th>Biểu hiện</th><th>Đề có thể hỏi</th></tr></thead><tbody>
+<tr><td>Đề tài</td><td>Tình yêu đôi lứa, số phận con người, đạo lí nhân nghĩa, khát vọng công lí</td><td>“Xác định đề tài của đoạn trích.”</td></tr>
+<tr><td>Cốt truyện</td><td>Kể theo trình tự thời gian; thường theo mô hình <b>gặp gỡ – chia li, lưu lạc – đoàn tụ</b>; nhiều biến cố, thử thách</td><td>“Đoạn trích kể về sự việc gì?”</td></tr>
+<tr><td>Nhân vật</td><td>Phân tuyến <b>thiện – ác</b> rõ ràng; nhân vật lí tưởng; khắc hoạ qua ngoại hình (ước lệ), hành động, lời nói, nội tâm</td><td>“Nhân vật chính là ai? Có đặc điểm gì?”</td></tr>
+<tr><td>Lời kể & lời thoại</td><td>Lời người kể chuyện xen lời nhân vật. Dấu hiệu lời thoại: <b>“rằng”, “thưa rằng”, “nàng rằng”, “Tiên rằng”</b>, dấu ngoặc kép; có cả độc thoại nội tâm</td><td>“Chỉ ra một câu thơ là lời thoại của nhân vật X.”</td></tr>
+<tr><td>Thể thơ, ngôn ngữ</td><td>Lục bát; dùng điển tích, ước lệ, tả cảnh ngụ tình; kết hợp <b>tự sự với trữ tình</b></td><td>“Thể thơ? Tác dụng?”</td></tr>
+</tbody></table></div>
+<div class="grid2">
+<div class="box"><h3>Truyện Kiều</h3>
+<p><b>Nguyễn Du</b> (1765 – 1820), đại thi hào dân tộc, Danh nhân văn hoá thế giới. Tên gốc: <i>Đoạn trường tân thanh</i>; dựa trên cốt truyện <i>Kim Vân Kiều truyện</i> (Thanh Tâm Tài Nhân) nhưng sáng tạo lớn về nghệ thuật.</p>
+<ul><li>3254 câu lục bát, 3 phần: <b>Gặp gỡ và đính ước – Gia biến và lưu lạc – Đoàn tụ</b>.</li>
+<li>Giá trị hiện thực: phơi bày xã hội đồng tiền, cường quyền chà đạp con người.</li>
+<li>Giá trị nhân đạo: thương cảm số phận người phụ nữ; trân trọng tài sắc, phẩm chất; đề cao khát vọng tình yêu, công lí.</li>
+<li>Ngôn ngữ bác học, trau chuốt; bút pháp ước lệ, tả cảnh ngụ tình, độc thoại nội tâm bậc thầy.</li></ul>
+<p class="note">Nhân vật: Thúy Kiều (tài sắc, hiếu thảo, thủy chung, giàu lòng vị tha), Kim Trọng, Thúc Sinh, Từ Hải; phản diện: Tú Bà, Mã Giám Sinh, Sở Khanh, Hoạn Thư…</p></div>
+<div class="box"><h3>Lục Vân Tiên</h3>
+<p><b>Nguyễn Đình Chiểu</b> (1822 – 1888), quê Gia Định; bị mù nhưng vẫn dạy học, bốc thuốc, sáng tác. Tác phẩm viết khoảng đầu những năm 50 của thế kỉ XIX.</p>
+<ul><li>Khoảng 2082 câu lục bát; lưu truyền rộng ở Nam Bộ qua hình thức <b>kể thơ, nói thơ Vân Tiên</b>.</li>
+<li>Mục đích: truyền dạy đạo lí – <b>nhân nghĩa, trung hiếu, tiết hạnh</b>; “trọng nghĩa khinh tài”.</li>
+<li>Nhân vật phân tuyến rõ: thiện (Vân Tiên, Nguyệt Nga, Hớn Minh, Tử Trực, ông Ngư, ông Tiều) – ác (Trịnh Hâm, Bùi Kiệm, Võ Thể Loan…).</li>
+<li>Ngôn ngữ mộc mạc, đậm chất Nam Bộ (<i>nhơn, đặng, mầy</i>…); nhân vật bộc lộ qua <b>hành động và lời nói</b>.</li></ul></div>
+</div>
+<div class="box"><h3>Ví dụ nhận diện lời kể – lời thoại</h3>
+${LVT_CUOP}
+<ul><li><b>Lời kể</b> của người kể chuyện: “Vân Tiên ghé lại bên đàng…”, “Phong Lai mặt đỏ phừng phừng”.</li>
+<li><b>Lời thoại</b> của Vân Tiên (sau “Kêu rằng”): “Bớ đảng hung đồ / Chớ quen làm thói hồ đồ hại dân”.</li>
+<li><b>Lời thoại</b> của Phong Lai: “Thằng nào dám tới lẫy lừng vào đây?…”.</li></ul>
+${TIP('Mẹo','Muốn biết ai đang nói: nhìn <b>chủ ngữ ngay trước</b> “rằng/nói/kêu”, hoặc đọc lại phần lược dẫn để biết ai đang đối thoại với ai.')}</div>`,
+prac:[
+{t:'mc',q:'Thể thơ chủ yếu của truyện thơ Nôm là gì?',o:['Song thất lục bát','Lục bát','Thất ngôn bát cú','Tự do'],a:1,w:'Phần lớn truyện thơ Nôm viết bằng thể <b>lục bát</b> (câu 6 chữ – câu 8 chữ), dễ thuộc, dễ kể, giàu nhạc điệu. Một số ít dùng song thất lục bát.'},
+{t:'multi',q:`Đọc đoạn thơ và chọn <b>tất cả</b> câu thơ là <b>lời thoại</b> của nhân vật:${LVT_CUOP}`,o:['Vân Tiên ghé lại bên đàng','Chớ quen làm thói hồ đồ hại dân','Phong Lai mặt đỏ phừng phừng','Thằng nào dám tới lẫy lừng vào đây?','Vân Tiên tả đột hữu xông'],a:[1,3],w:'“Chớ quen làm thói…” là lời Vân Tiên (sau “Kêu rằng”); “Thằng nào dám tới…” là lời Phong Lai (đặt trong ngoặc kép). Các câu còn lại là <b>lời người kể chuyện</b> miêu tả hành động, nét mặt.'},
+{t:'mc',q:`Trong đoạn trên, hành động “Bẻ cây làm gậy nhằm làng xông vô” cho thấy Vân Tiên là người thế nào?`,o:['Nóng nảy, liều lĩnh','Dũng cảm, sẵn sàng ra tay vì việc nghĩa','Thích gây gổ','Sợ hãi nhưng cố tỏ ra mạnh mẽ'],a:1,w:'Vân Tiên chỉ có <b>gậy bẻ từ cây</b>, một mình đối đầu cả toán cướp để cứu dân – hành động bộc lộ lòng dũng cảm và tinh thần nghĩa hiệp. Đây là cách xây dựng nhân vật <b>qua hành động</b> đặc trưng của truyện thơ Nôm.'},
+{t:'match',q:'Nối đặc trưng với biểu hiện phù hợp.',pairs:[['Đề tài','Ca ngợi nhân nghĩa, khát vọng công lí'],['Cốt truyện','Gặp gỡ – chia li, lưu lạc – đoàn tụ'],['Nhân vật','Phân tuyến thiện – ác rõ ràng'],['Lời thoại','Thường đứng sau từ “rằng”, đặt trong ngoặc kép'],['Thể thơ','Câu 6 chữ xen câu 8 chữ']],w:'Năm đặc trưng này là “từ khoá” để trả lời câu 1 – 2 của đề.'},
+{t:'mc',q:'Ngôn ngữ của <i>Lục Vân Tiên</i> khác <i>Truyện Kiều</i> ở điểm nào?',o:['Trau chuốt, nhiều điển cố bác học hơn','Mộc mạc, bình dị, đậm chất Nam Bộ','Viết hoàn toàn bằng chữ Hán','Không có lời thoại'],a:1,w:'<i>Lục Vân Tiên</i> dùng nhiều khẩu ngữ Nam Bộ (<i>nhơn, đặng, mầy</i>), lời lẽ mộc mạc, gần với lối kể – nói thơ của nhân dân; <i>Truyện Kiều</i> trau chuốt, bác học hơn.'},
+{t:'mc',q:'Cốt truyện <i>Truyện Kiều</i> được chia thành ba phần nào?',o:['Mở – thân – kết','Gặp gỡ và đính ước – Gia biến và lưu lạc – Đoàn tụ','Báo ân – báo oán – trả nghĩa','Thời thơ ấu – trưởng thành – tuổi già'],a:1,w:'Đây là mô hình cốt truyện quen thuộc của truyện thơ Nôm: gặp gỡ → tai biến, chia li → đoàn tụ.'},
+{t:'write',q:`Đề tự luyện: <b>Xác định đề tài</b> của đoạn trích Vân Tiên đánh cướp (ở câu 2) và chỉ ra <b>một chi tiết</b> làm rõ đề tài đó. Nhớ viết câu dẫn!`,checks:[['Có câu dẫn (lặp lại vấn đề của câu hỏi)',.25],['Nêu đúng đề tài: lòng nghĩa hiệp, nhân nghĩa / người anh hùng trừ gian cứu dân',.25],['Có chi tiết làm rõ, trích trong ngoặc kép',.25]],model:'<b>Gợi ý:</b> Đề tài của đoạn trích là <b>lòng nghĩa hiệp, tinh thần trừ gian cứu người</b> của người anh hùng Lục Vân Tiên. Chi tiết làm rõ: Vân Tiên “bẻ cây làm gậy nhằm làng xông vô”, lên tiếng “Bớ đảng hung đồ / Chớ quen làm thói hồ đồ hại dân” – chàng không quen biết ai nhưng vẫn ra tay vì thấy dân bị hại.'}
+],
+cards:[
+['Nêu 5 đặc trưng của truyện thơ Nôm.','Đề tài · Cốt truyện · Nhân vật · Lời kể & lời thoại · Thể thơ lục bát & ngôn ngữ (kết hợp tự sự – trữ tình).'],
+['Làm sao nhận ra lời thoại trong truyện thơ?','Tìm từ <b>“rằng”</b> (nàng rằng, thưa rằng, Tiên rằng…), dấu ngoặc kép / gạch đầu dòng. Xác định người nói qua chủ ngữ đứng trước hoặc phần lược dẫn.'],
+['Truyện Kiều: tác giả, tên gốc, số câu, bố cục?','Nguyễn Du (1765–1820); <i>Đoạn trường tân thanh</i>; 3254 câu lục bát; Gặp gỡ và đính ước – Gia biến và lưu lạc – Đoàn tụ.'],
+['Lục Vân Tiên: tác giả và mục đích sáng tác?','Nguyễn Đình Chiểu (1822–1888). Truyền dạy đạo lí <b>nhân nghĩa</b>, trung hiếu, tiết hạnh; ca ngợi người “trọng nghĩa khinh tài”.'],
+['Nhân vật trong truyện thơ Nôm được khắc hoạ qua đâu?','Ngoại hình (bút pháp ước lệ), <b>hành động</b>, <b>lời nói</b>, nội tâm (độc thoại). Nhân vật thường phân tuyến thiện – ác.'],
+['“Kết hợp tự sự và trữ tình” nghĩa là gì?','Vừa <b>kể</b> sự việc (tự sự), vừa <b>bộc lộ cảm xúc</b> của nhân vật/tác giả (trữ tình) – VD: kể Kiều bị giam ở lầu Ngưng Bích nhưng chủ yếu khắc hoạ nỗi buồn, nhớ thương của nàng.'],
+['Thử thách: Câu “Phong Lai mặt đỏ phừng phừng” là lời kể hay lời thoại?','<b>Lời kể</b> của người kể chuyện – miêu tả nét mặt giận dữ của Phong Lai. Lời thoại của hắn bắt đầu ở câu sau: “Thằng nào dám tới…”.'],
+['Giá trị nhân đạo của Truyện Kiều?','Thương cảm số phận con người (nhất là phụ nữ); trân trọng tài sắc, phẩm chất; đề cao khát vọng tình yêu tự do, công lí; lên án thế lực chà đạp con người.']
+]},
+
+/* 3 ----------------------------------------------------------- */
+{id:'dien-co',name:'Điển tích, điển cố',sub:'Câu 3 · 1,0 điểm',ic:'key',
+lesson:`<p class="lead"><b>Điển tích, điển cố</b> là những câu chuyện, sự việc, câu chữ trong sách xưa được dẫn lại một cách <b>cô đúc</b> trong tác phẩm. Chỉ vài chữ nhưng gợi cả một câu chuyện phía sau.</p>
+<div class="box"><h3>Tác dụng: luôn nói đủ 2 mặt</h3>
+<div class="grid2"><div><h4>① Về nội dung (0,5đ)</h4><ul><li>Khắc hoạ nhân vật: phẩm chất, tài năng, vẻ đẹp</li><li>Diễn tả tâm trạng, hoàn cảnh</li><li>Bộc lộ thái độ ngợi ca / phê phán của tác giả</li></ul></div>
+<div><h4>② Về diễn đạt (0,25đ)</h4><ul><li>Lời thơ <b>hàm súc</b>: ít chữ, nhiều nghĩa</li><li>Trang trọng, uyên bác, cổ kính</li><li>Giàu sức gợi, tăng sức thuyết phục</li></ul></div></div></div>
+<div class="box"><h3>Công thức trả lời 3 bước (khớp barem)</h3>
+<ol><li><b>Chỉ ra:</b> “Điển tích, điển cố được sử dụng trong câu thơ là “…”.” (0,25)</li>
+<li><b>Giải nghĩa + tác dụng nội dung:</b> “Điển cố gợi … (giải nghĩa ngắn). Qua đó làm nổi bật … của nhân vật / thể hiện …” (0,5)</li>
+<li><b>Tác dụng diễn đạt:</b> “Đồng thời giúp lời thơ hàm súc, trang trọng, giàu sức gợi.” (0,25)</li></ol>
+${TIP('Mẹo','Dấu hiệu nhận ra điển cố: tên người, địa danh Trung Hoa (Triệu Tử, Đương Dương, Sâm Thương, Lâm Tri…), cụm Hán Việt cô đúc (kiến nghĩa bất vi), hình ảnh <b>không thể hiểu theo nghĩa đen</b> (gốc tử, sân Lai). Đề thường có <b>chú thích</b> giải nghĩa sẵn.')}</div>
+<div class="box"><h3>Ví dụ mẫu</h3>
+${V(`Vân Tiên tả đột hữu xông,
+Khác nào Triệu Tử phá vòng Đương Dương.`,'(Lục Vân Tiên)')}
+<div class="model">Điển cố được sử dụng là “Triệu Tử phá vòng Đương Dương”. Điển nhắc lại chuyện Triệu Tử Long (Tam quốc diễn nghĩa) một mình phá vòng vây ở Đương Dương để cứu con của Lưu Bị. Việc so sánh Vân Tiên với Triệu Tử làm nổi bật sự dũng mãnh, tài võ nghệ và tinh thần xả thân vì nghĩa của chàng, thể hiện thái độ ngợi ca của tác giả. Đồng thời, điển cố giúp câu thơ hàm súc, trang trọng, gợi hình ảnh trận đánh sinh động.</div></div>
+<div class="box"><h3>Kho điển cố hay gặp</h3>
+<table class="stack"><thead><tr><th>Điển cố</th><th>Câu chuyện gốc</th><th>Nghĩa trong thơ</th></tr></thead><tbody>
+<tr><td>Sâm Thương</td><td>Sao Sâm mọc ở phương tây, sao Thương ở phương đông, không bao giờ cùng xuất hiện</td><td>Sự xa cách, chia lìa</td></tr>
+<tr><td>Sân Lai</td><td>Lão Lai Tử bảy mươi tuổi vẫn mặc áo sặc sỡ, múa hát cho cha mẹ vui</td><td>Chữ hiếu, chăm sóc cha mẹ</td></tr>
+<tr><td>Gốc tử</td><td>Cây tử (cùng cây tang) trồng ở quê nhà</td><td>Quê hương, cha mẹ; “gốc tử vừa người ôm” = cha mẹ đã già</td></tr>
+<tr><td>Quạt nồng ấp lạnh</td><td>Hoàng Hương mùa hè quạt gối, mùa đông ủ ấm chăn cho cha</td><td>Sự phụng dưỡng cha mẹ</td></tr>
+<tr><td>Bể dâu</td><td>“Thương hải tang điền”: biển xanh hoá ruộng dâu</td><td>Cuộc đời biến đổi lớn lao</td></tr>
+<tr><td>Nghiêng nước nghiêng thành</td><td>Thơ Lý Diên Niên khen người đẹp làm nghiêng thành, nghiêng nước</td><td>Sắc đẹp tuyệt trần</td></tr>
+<tr><td>Kiến nghĩa bất vi</td><td>Lời Khổng Tử: thấy việc nghĩa mà không làm là không có dũng khí</td><td>Thấy việc nghĩa phải làm</td></tr>
+<tr><td>Mắt xanh</td><td>Nguyễn Tịch tiếp người mình quý bằng “mắt xanh”, người mình ghét bằng “mắt trắng”</td><td>Sự quý trọng, để mắt tới ai</td></tr>
+</tbody></table></div>`,
+prac:[
+{t:'mc',q:`Trong câu thơ “Sâm Thương chẳng vẹn chữ tòng” (Truyện Kiều), điển cố “Sâm Thương” gợi điều gì?`,o:['Hai người bạn thân thiết','Sự xa cách, không thể sum họp','Sự giàu sang phú quý','Lòng biết ơn'],a:1,w:'Sao Sâm và sao Thương mọc ở hai phương trời, không bao giờ gặp nhau → Kiều nói về mối duyên với Thúc Sinh không trọn vẹn vì bị chia lìa.'},
+{t:'mc',q:'“Có khi gốc tử đã vừa người ôm” cho thấy Kiều đang lo lắng điều gì?',o:['Cây trong vườn bị chặt','Cha mẹ ở quê đã già yếu','Mình không còn trẻ','Không ai chăm sóc vườn tược'],a:1,w:'“Gốc tử” chỉ cha mẹ/quê nhà; cây đã lớn “vừa người ôm” gợi thời gian trôi qua, cha mẹ ngày một già → nỗi lo, lòng hiếu thảo của Kiều.'},
+{t:'match',q:'Nối điển cố với ý nghĩa.',pairs:[['Sân Lai','Lòng hiếu thảo với cha mẹ'],['Bể dâu','Cuộc đời biến đổi lớn'],['Nghiêng nước nghiêng thành','Sắc đẹp tuyệt trần'],['Kiến nghĩa bất vi','Thấy việc nghĩa phải làm'],['Mắt xanh','Sự quý trọng, để ý tới ai']],w:'Học thuộc nghĩa của các điển cố quen thuộc giúp em tự tin cả khi đề không chú thích.'},
+{t:'mc',q:'Bạn An chỉ ra đúng điển cố và nêu được tác dụng <b>diễn đạt</b>, nhưng quên tác dụng <b>nội dung</b>; có câu dẫn đầy đủ. Theo barem, An được tối đa bao nhiêu?',o:['0,25 điểm','0,5 điểm','0,75 điểm','1,0 điểm'],a:1,w:'Chỉ ra (0,25) + diễn đạt (0,25) = 0,5. Mất 0,5 điểm phần nội dung – phần quan trọng nhất!'},
+{t:'multi',q:'Những ý nào là tác dụng <b>về diễn đạt</b> của điển cố? (Chọn tất cả)',o:['Lời thơ hàm súc, ít chữ mà nhiều nghĩa','Làm nổi bật lòng dũng cảm của nhân vật','Tạo vẻ trang trọng, uyên bác','Giúp câu thơ dài hơn','Giàu sức gợi, gợi liên tưởng'],a:[0,2,4],w:'“Làm nổi bật lòng dũng cảm” là tác dụng <b>nội dung</b>. “Câu thơ dài hơn” không phải tác dụng – điển cố giúp nói <b>ngắn gọn</b> hơn.'},
+{t:'order',q:'Sắp xếp các câu thành một câu trả lời hoàn chỉnh cho đề: “Phân tích tác dụng của điển cố trong câu: Nhớ câu kiến nghĩa bất vi / Làm người thế ấy cũng phi anh hùng.”',o:['Điển cố được sử dụng trong câu thơ là “kiến nghĩa bất vi”.','Điển cố lấy từ lời Khổng Tử: thấy việc nghĩa mà không làm là người không có dũng khí.','Qua đó, Vân Tiên khẳng định cứu người là bổn phận, làm ơn không cần báo đáp – làm nổi bật quan niệm “trọng nghĩa khinh tài” của chàng.','Đồng thời, điển cố giúp lời thơ ngắn gọn, hàm súc, mang tính triết lí và tăng sức thuyết phục.'],w:'Đúng thứ tự barem: <b>chỉ ra → giải nghĩa → tác dụng nội dung → tác dụng diễn đạt</b>.'},
+{t:'write',q:`Đề tự luyện: Phân tích tác dụng của điển cố trong hai câu thơ:${V(`Sâm Thương chẳng vẹn chữ tòng,
+Tại ai, há dám phụ lòng cố nhân?`,'(Truyện Kiều)')}`,checks:[['Có câu dẫn',.0],['Chỉ ra đúng điển cố “Sâm Thương”',.25],['Giải nghĩa + tác dụng nội dung (sự chia lìa; Kiều thấu hiểu, không trách Thúc Sinh, vẫn trọng tình nghĩa)',.5],['Tác dụng diễn đạt (hàm súc, trang trọng, tế nhị)',.25]],model:'Điển cố được sử dụng trong câu thơ là “Sâm Thương”. Sao Sâm và sao Thương không bao giờ cùng mọc, gợi sự chia lìa, xa cách. Kiều dùng điển này để nói mối duyên với Thúc Sinh không trọn vẹn vì hoàn cảnh ngang trái, qua đó cho thấy nàng thấu hiểu, không trách móc và vẫn trân trọng tình nghĩa cũ (“há dám phụ lòng cố nhân”). Đồng thời, điển cố giúp lời nói của Kiều tế nhị, hàm súc, trang trọng, phù hợp với cuộc gặp gỡ ở công đường.'}
+],
+cards:[
+['Công thức 3 bước trả lời câu điển cố?','① Chỉ ra điển cố (0,25)<br>② Giải nghĩa + tác dụng nội dung (0,5)<br>③ Tác dụng diễn đạt (0,25)'],
+['Thử thách: “Sân Lai” nghĩa là gì?','Chuyện Lão Lai Tử 70 tuổi vẫn múa hát cho cha mẹ vui → <b>lòng hiếu thảo</b>, việc phụng dưỡng cha mẹ.'],
+['Thử thách: “Quạt nồng ấp lạnh”?','Hoàng Hương quạt gối mùa hè, ủ chăn mùa đông cho cha → sự chăm sóc, phụng dưỡng cha mẹ chu đáo.'],
+['Thử thách: “Bể dâu”?','Từ “thương hải tang điền” (biển xanh thành ruộng dâu) → cuộc đời <b>biến đổi dữ dội</b>, thăng trầm.'],
+['Dấu hiệu nhận ra điển cố trong đoạn thơ?','Tên người/địa danh Trung Hoa; cụm Hán Việt cô đúc; hình ảnh không hiểu được theo nghĩa đen; thường có chú thích ở cuối đề.'],
+['Tác dụng diễn đạt chung của điển cố – nói trong 1 câu?','Giúp lời thơ <b>hàm súc, trang trọng, uyên bác</b>, giàu sức gợi và tăng sức thuyết phục.'],
+['Lỗi hay gặp nhất ở câu 3?','Chỉ gọi tên + giải nghĩa điển cố mà <b>không nói tác dụng với nhân vật/nội dung</b> → mất 0,5 điểm.']
+]},
+
+/* 4 ----------------------------------------------------------- */
+{id:'doan-van',name:'Đoạn văn phân tích nhân vật',sub:'Câu 4 · 2,0 điểm',ic:'pen',
+lesson:`<p class="lead">Đề yêu cầu <b>một đoạn văn 5 – 7 câu</b> phân tích <b>một</b> nét tính cách của nhân vật trong vài câu thơ cho sẵn. Chìa khoá: <b>nêu – dẫn – phân tích – đánh giá</b>.</p>
+<div class="box"><h3>Khung “ô mật” 6 câu</h3>
+<table class="stack"><thead><tr><th>Câu</th><th>Nhiệm vụ</th><th>Mẫu câu</th></tr></thead><tbody>
+<tr><td>1</td><td><b>Câu chủ đề</b>: tên nhân vật + nét tính cách</td><td>“Qua đoạn thơ, … hiện lên là người …”</td></tr>
+<tr><td>2</td><td><b>Dẫn bằng chứng</b> (trích thơ trong ngoặc kép)</td><td>“Điều đó thể hiện qua lời nói / hành động “…”.”</td></tr>
+<tr><td>3</td><td><b>Phân tích</b> từ ngữ, hình ảnh, giọng điệu</td><td>“Từ “…” gợi …, cho thấy …”</td></tr>
+<tr><td>4</td><td><b>Phân tích tiếp</b> / đặt trong hoàn cảnh</td><td>“Đặt trong hoàn cảnh …, lời nói ấy càng …”</td></tr>
+<tr><td>5</td><td><b>Đánh giá</b>: ý nghĩa, thái độ tác giả</td><td>“Qua đó, tác giả ngợi ca / trân trọng …”</td></tr>
+<tr><td>6</td><td><b>Câu kết</b> khẳng định lại</td><td>“Có thể nói, … là hình mẫu …”</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Đoạn văn mẫu</h3>
+${LVT_ON}
+<div class="model">(1) Qua đoạn thơ, Lục Vân Tiên hiện lên là người <b>trọng nghĩa khinh tài</b>, làm việc tốt không mong báo đáp. (2) Khi Nguyệt Nga muốn đền ơn, chàng gạt đi: “Làm ơn há dễ trông người trả ơn”. (3) Câu hỏi tu từ với từ “há dễ” mang giọng dứt khoát, cho thấy với Vân Tiên, cứu người là lẽ tự nhiên chứ không phải cuộc trao đổi. (4) Chàng còn viện dẫn lời dạy “kiến nghĩa bất vi” để khẳng định: thấy việc nghĩa mà không làm thì chẳng phải anh hùng. (5) Lời nói mộc mạc mà chắc nịch ấy thể hiện lí tưởng sống cao đẹp của nhân vật và cũng là quan niệm đạo đức mà Nguyễn Đình Chiểu muốn gửi gắm. (6) Có thể nói, Vân Tiên là hình mẫu người anh hùng nghĩa hiệp được nhân dân yêu mến.</div>
+<p class="note">6 câu · 1 nét tính cách · 2 bằng chứng · có phân tích từ ngữ (“há dễ”) và điển cố.</p></div>
+<div class="grid2">
+<div class="box"><h3>Nét tính cách hay gặp</h3>
+<ul><li><b>Thúy Kiều:</b> hiếu thảo, thủy chung, tài sắc vẹn toàn, nhân hậu, vị tha, sâu sắc (biết lo xa), trọng ân nghĩa.</li>
+<li><b>Lục Vân Tiên:</b> dũng cảm, nghĩa hiệp, trọng nghĩa khinh tài, khiêm nhường, giữ lễ.</li>
+<li><b>Kiều Nguyệt Nga:</b> biết ơn, nết na, thủy chung.</li>
+<li><b>Ông Ngư, ông Tiều:</b> nhân hậu, thanh cao, không màng danh lợi.</li></ul></div>
+<div class="box"><h3>Lỗi “mất mật”</h3>
+<ul><li><b>Kể lại</b> nội dung thơ thay vì phân tích.</li>
+<li>Ôm đồm 2 – 3 nét tính cách → không sâu.</li>
+<li>Không trích thơ, hoặc trích mà không nói từ ngữ đó cho thấy gì.</li>
+<li>Viết dưới 5 hoặc trên 7 câu; xuống dòng giữa đoạn.</li></ul></div></div>`,
+prac:[
+{t:'mc',q:`Câu nào là <b>câu chủ đề</b> tốt nhất cho đoạn văn phân tích Vân Tiên trong hai câu: “Khoan khoan ngồi đó chớ ra, / Nàng là phận gái ta là phận trai.”?`,o:['Vân Tiên nói với Nguyệt Nga hai câu thơ.','Qua lời nói ấy, Vân Tiên hiện lên là chàng trai khiêm nhường, giữ lễ nghĩa.','Lục Vân Tiên là tác phẩm hay của Nguyễn Đình Chiểu.','Vân Tiên vừa đánh cướp xong.'],a:1,w:'Câu chủ đề phải có <b>tên nhân vật + nét tính cách</b> cụ thể. Các câu khác chỉ kể lại hoặc nói chung chung về tác phẩm.'},
+{t:'mc',q:'Câu nào là câu <b>phân tích</b> (chứ không phải kể lại)?',o:['Vân Tiên bảo Nguyệt Nga ngồi yên trong xe.','Nguyệt Nga muốn ra lạy tạ Vân Tiên.','Điệp từ “khoan khoan” cho thấy chàng vội vàng ngăn lại vì tôn trọng lễ giáo “nam nữ thụ thụ bất thân”.','Sau đó hai người trò chuyện.'],a:2,w:'Câu phân tích chỉ ra một <b>từ ngữ/nghệ thuật</b> (“khoan khoan”) rồi nói nó <b>cho thấy</b> điều gì về nhân vật. Ba câu kia chỉ kể sự việc.'},
+{t:'order',q:'Sắp xếp các câu thành đoạn văn hoàn chỉnh phân tích Kiều trong đoạn báo ân Thúc Sinh.',o:['Trong đoạn thơ, Thúy Kiều hiện lên là người trọng ân nghĩa, sống thủy chung với người đã giúp mình.','Gặp lại Thúc Sinh, nàng mở lời: “Nghĩa nặng nghìn non”.','Thành ngữ so sánh ân nghĩa với “nghìn non” cho thấy Kiều luôn khắc ghi công ơn của chàng như núi cao.','Dù có quyền thế trong tay, Kiều vẫn khiêm nhường gọi món quà “gấm trăm cuốn, bạc nghìn cân” chỉ là “báo ân gọi là”.','Qua đó, Nguyễn Du trân trọng tấm lòng nhân hậu, biết ơn của Kiều.','Có thể nói, Kiều là người “ơn ai một chút chẳng quên”.'],w:'Thứ tự chuẩn: câu chủ đề → dẫn bằng chứng → phân tích → phân tích tiếp → đánh giá → câu kết.'},
+{t:'mc',q:'Đoạn văn của Minh có 9 câu, nội dung rất tốt. Theo barem Minh có thể bị trừ ở tiêu chí nào?',o:['Nêu đặc điểm nhân vật','Hình thức đoạn văn và dung lượng câu (0,25)','Bằng chứng','Không bị trừ gì'],a:1,w:'Đề yêu cầu 5 – 7 câu; viết quá số câu sẽ mất 0,25 điểm hình thức. Hãy đánh số câu nhỏ ở nháp để kiểm soát.'},
+{t:'multi',q:'Những từ ngữ nào giúp chuyển từ <b>bằng chứng</b> sang <b>phân tích</b>? (Chọn tất cả)',o:['“… cho thấy …”','“… gợi lên …”','“Ngày xửa ngày xưa …”','“Qua đó, ta thấy …”','“… thể hiện …”'],a:[0,1,3,4],w:'Các cụm “cho thấy, gợi lên, thể hiện, qua đó” giúp câu văn chuyển từ trích dẫn sang lí giải – phần được 0,5 điểm.'},
+{t:'write',q:`Viết đoạn văn 5 – 7 câu phân tích <b>một</b> nét tính cách của Vân Tiên trong đoạn thơ:${LVT_CUOP}`,checks:[['Đúng hình thức đoạn văn, 5 – 7 câu',.25],['Diễn đạt rõ ràng, dưới 3 lỗi chính tả',.25],['Nêu rõ 1 nét tính cách (VD: dũng cảm, nghĩa hiệp)',.5],['Có ít nhất 1 bằng chứng trích trong ngoặc kép',.5],['Phân tích bằng chứng thuyết phục (từ ngữ, hành động, điển cố…)',.5]],model:'(1) Đoạn thơ khắc hoạ Lục Vân Tiên là người <b>dũng cảm, nghĩa hiệp</b>, sẵn sàng xả thân cứu dân. (2) Gặp bọn cướp, chàng không né tránh mà “bẻ cây làm gậy nhằm làng xông vô”. (3) Chỉ với cây gậy tạm bợ, một mình đối đầu cả toán cướp đông người, hành động ấy cho thấy chàng không hề tính toán an nguy của bản thân. (4) Lời quát “Bớ đảng hung đồ / Chớ quen làm thói hồ đồ hại dân” vừa dõng dạc vừa đứng về phía người dân lương thiện. (5) Đặc biệt, phép so sánh với “Triệu Tử phá vòng Đương Dương” tôn Vân Tiên lên ngang tầm danh tướng, thể hiện niềm ngợi ca của tác giả. (6) Có thể nói, Vân Tiên là hình mẫu người anh hùng “trọng nghĩa khinh tài” mà nhân dân hằng mong ước.',count:true}
+],
+cards:[
+['Khung đoạn văn phân tích nhân vật?','Nêu (câu chủ đề) → Dẫn (trích thơ) → Phân tích (từ ngữ, hình ảnh, nghệ thuật) → Đánh giá (ý nghĩa, thái độ tác giả) → Kết.'],
+['Câu chủ đề cần có 2 thứ gì?','<b>Tên nhân vật</b> + <b>nét tính cách cụ thể</b>. VD: “Qua đoạn thơ, Thúy Kiều hiện lên là người con hiếu thảo.”'],
+['Thử thách: Viết câu phân tích cho bằng chứng “Làm ơn há dễ trông người trả ơn”.','Gợi ý: “Câu hỏi tu từ với “há dễ” mang giọng dứt khoát, cho thấy Vân Tiên coi việc cứu người là lẽ đương nhiên, không cần báo đáp.”'],
+['Phân biệt “kể” và “phân tích”?','<b>Kể:</b> thuật lại nhân vật làm gì.<br><b>Phân tích:</b> chỉ ra từ ngữ/chi tiết + nó <b>cho thấy</b> điều gì về nhân vật.'],
+['Barem 2,0 điểm chia thế nào?','Hình thức 0,25 · Diễn đạt 0,25 · Nêu đặc điểm 0,5 · Bằng chứng 0,5 · Phân tích 0,5.'],
+['Thử thách: Nêu 3 nét tính cách của Thúy Kiều.','Hiếu thảo · thủy chung · trọng ân nghĩa (ngoài ra: tài sắc, nhân hậu, vị tha, sâu sắc, giàu đức hi sinh).'],
+['Mẹo kiểm soát 5–7 câu?','Viết nháp, đánh số nhỏ (1)(2)… trên đầu mỗi câu; mỗi câu chỉ làm <b>một nhiệm vụ</b> trong khung.']
+]},
+
+/* 5 ----------------------------------------------------------- */
+{id:'bai-van',name:'Bài văn nghị luận',sub:'Làm văn · 6,0 điểm',ic:'doc',
+lesson:`<p class="lead">Đề: <b>Viết bài văn nghị luận phân tích nội dung chủ đề và những nét đặc sắc về hình thức nghệ thuật của văn bản ở phần Đọc hiểu.</b> Bài có 2 luận điểm chính: <b>chủ đề</b> và <b>nghệ thuật</b>.</p>
+<div class="box"><h3>Dàn ý chuẩn (bám barem)</h3>
+<table class="stack"><thead><tr><th>Phần</th><th>Viết gì</th><th>Điểm</th></tr></thead><tbody>
+<tr><td>Mở bài</td><td>Giới thiệu tác giả, tác phẩm, đoạn trích; nêu nhận xét chung về giá trị nội dung và nghệ thuật</td><td class="n" rowspan="1">trong 1,0</td></tr>
+<tr><td>Thân bài ①</td><td><b>Vị trí, tóm tắt đoạn trích:</b> nhân vật nào? sự việc gì? sự việc nào dẫn đến?</td><td class="n">0,5</td></tr>
+<tr><td>Thân bài ②</td><td><b>Luận điểm 1 – Chủ đề:</b> nêu chủ đề rõ ràng (0,25) + ít nhất 1 lí lẽ (1,0) + bằng chứng (0,25)</td><td class="n">1,5</td></tr>
+<tr><td>Thân bài ③</td><td><b>Luận điểm 2 – Nghệ thuật:</b> nêu luận điểm (0,25) + 2 nét đặc sắc ứng với 2 lí lẽ (0,5) + bằng chứng (0,5) + phân tích tác dụng (0,75)</td><td class="n">2,0</td></tr>
+<tr><td>Kết bài</td><td>Khẳng định lại giá trị đoạn trích; bài học / liên hệ bản thân</td><td class="n">trong 1,0</td></tr>
+<tr><td>Diễn đạt</td><td>Chính tả; từ nối giữa các luận điểm; so sánh, mở rộng với chi tiết/tác phẩm khác; liên hệ đời sống</td><td class="n">1,0</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Kho “nét đặc sắc nghệ thuật” của truyện thơ Nôm</h3>
+<table class="stack"><thead><tr><th>Nét nghệ thuật</th><th>Cách phân tích tác dụng</th></tr></thead><tbody>
+<tr><td>Thể thơ lục bát</td><td>Nhịp nhàng, mềm mại, như lời kể – lời than; dễ đi vào lòng người</td></tr>
+<tr><td>Kết hợp tự sự – trữ tình</td><td>Vừa kể sự việc vừa bộc lộ cảm xúc → câu chuyện có chiều sâu tâm trạng</td></tr>
+<tr><td>Xây dựng nhân vật qua lời thoại, hành động</td><td>Tính cách bộc lộ trực tiếp, chân thực, sinh động</td></tr>
+<tr><td>Độc thoại nội tâm</td><td>Diễn tả thế giới bên trong, nỗi niềm sâu kín của nhân vật</td></tr>
+<tr><td>Tả cảnh ngụ tình</td><td>Cảnh vật nhuốm tâm trạng → “người buồn cảnh có vui đâu bao giờ”</td></tr>
+<tr><td>Bút pháp ước lệ tượng trưng</td><td>Lấy vẻ đẹp thiên nhiên làm chuẩn để tả người → vẻ đẹp lí tưởng, trang nhã</td></tr>
+<tr><td>Điển tích, điển cố; từ Hán Việt</td><td>Hàm súc, trang trọng, uyên bác</td></tr>
+<tr><td>Biện pháp tu từ (điệp, ẩn dụ, so sánh, câu hỏi tu từ…)</td><td>Nhấn mạnh cảm xúc, tạo nhạc tính, gợi hình</td></tr>
+<tr><td>Ngôn ngữ (bác học / bình dân)</td><td>Truyện Kiều: trau chuốt; Lục Vân Tiên: mộc mạc, gần gũi với nhân dân Nam Bộ</td></tr>
+</tbody></table></div>
+<div class="grid2">
+<div class="box"><h3>Từ nối “ăn điểm”</h3>
+<ul><li>Mở luận điểm: <i>Trước hết, … / Trước tiên, xét về nội dung, …</i></li>
+<li>Chuyển luận điểm: <i>Không chỉ đặc sắc về nội dung, đoạn trích còn … / Bên cạnh đó, …</i></li>
+<li>Thêm lí lẽ: <i>Không những thế, … / Đặc biệt, …</i></li>
+<li>Tổng kết: <i>Như vậy, … / Có thể nói, …</i></li></ul></div>
+<div class="box"><h3>Điểm sáng tạo (+0,5)</h3>
+<ul><li><b>So sánh mở rộng:</b> đặt chi tiết cạnh một đoạn khác của cùng tác phẩm (VD: cảnh Kiều nhớ nhà với cảnh Kiều trao duyên).</li>
+<li><b>Liên hệ đời sống:</b> lòng biết ơn, chữ hiếu, tinh thần dám làm việc tốt của người trẻ hôm nay.</li></ul></div></div>
+<div class="box"><h3>Mở bài mẫu</h3><div class="model">Nguyễn Đình Chiểu là nhà thơ của đạo lí nhân nghĩa, và <i>Lục Vân Tiên</i> là tác phẩm kết tinh rõ nhất tấm lòng ấy. Trong đoạn trích kể việc Vân Tiên đánh cướp cứu người, bằng lối kể mộc mạc qua hành động và lời nói nhân vật, nhà thơ đã khắc hoạ hình ảnh người anh hùng nghĩa hiệp, đồng thời gửi gắm khát vọng về lẽ công bằng của nhân dân.</div></div>`,
+prac:[
+{t:'order',q:'Sắp xếp các phần của bài văn theo đúng dàn ý.',o:['Giới thiệu tác giả, tác phẩm, đoạn trích và nhận xét chung','Tóm tắt vị trí và nội dung đoạn trích','Luận điểm 1: phân tích chủ đề','Luận điểm 2: phân tích nét đặc sắc nghệ thuật','Khẳng định giá trị đoạn trích và bài học bản thân'],w:'Mở bài → tóm tắt vị trí → chủ đề → nghệ thuật → kết bài. Đừng quên phần tóm tắt vị trí (0,5 điểm) – rất nhiều bạn bỏ sót!'},
+{t:'mc',q:'Phần “tóm tắt vị trí đoạn trích” cần trả lời những câu hỏi nào?',o:['Tác giả sinh năm nào, quê ở đâu?','Đoạn trích kể về nhân vật nào, sự việc gì, sự việc nào dẫn đến?','Đoạn trích có bao nhiêu câu thơ?','Em thích nhân vật nào nhất?'],a:1,w:'Theo barem: nêu được <b>nhân vật – sự việc – nguyên nhân dẫn đến</b> là đủ 0,5 điểm.'},
+{t:'match',q:'Nối nét nghệ thuật với bằng chứng phù hợp (Truyện Kiều).',pairs:[['Tả cảnh ngụ tình','“Buồn trông cửa bể chiều hôm…”'],['Bút pháp ước lệ','“Làn thu thủy nét xuân sơn”'],['Nhân hoá','“Hoa ghen thua thắm liễu hờn kém xanh”'],['Điển cố','“Sâm Thương chẳng vẹn chữ tòng”'],['Lời thoại nhân vật','“Nàng rằng: Nghĩa nặng nghìn non…”']],w:'Mỗi nét nghệ thuật phải đi kèm <b>bằng chứng</b> trích từ văn bản và <b>tác dụng</b> – đó là 1,25 điểm của luận điểm 2.'},
+{t:'mc',q:'Câu nào là <b>luận điểm về nghệ thuật</b>?',o:['Đoạn trích ca ngợi tấm lòng hiếu thảo của Kiều.','Đoạn thơ cho thấy nỗi cô đơn của Kiều nơi đất khách.','Thành công của đoạn trích trước hết ở nghệ thuật tả cảnh ngụ tình và độc thoại nội tâm.','Kiều là người con gái tài sắc vẹn toàn.'],a:2,w:'Luận điểm nghệ thuật nói về <b>cách viết</b> (thủ pháp, ngôn ngữ, thể thơ). Các câu còn lại nói về nội dung/nhân vật.'},
+{t:'mc',q:'Lỗi phổ biến nhất khiến bài văn phân tích bị điểm thấp là gì?',o:['Trích thơ trong ngoặc kép','Diễn xuôi lần lượt từng câu thơ mà không có luận điểm','Có mở bài và kết bài','Dùng từ nối giữa các đoạn'],a:1,w:'“Diễn xuôi” là kể lại bằng văn xuôi. Bài nghị luận cần <b>luận điểm → lí lẽ → bằng chứng → phân tích</b>.'},
+{t:'multi',q:'Chọn những cách chuyển từ luận điểm 1 (chủ đề) sang luận điểm 2 (nghệ thuật) phù hợp.',o:['“Không chỉ sâu sắc về nội dung, đoạn trích còn đặc sắc về nghệ thuật.”','“Sau đây em xin nói nghệ thuật.”','“Để chuyển tải chủ đề ấy, Nguyễn Du đã sử dụng nhiều thủ pháp độc đáo.”','“Bên cạnh giá trị nội dung, ta không thể bỏ qua những nét đặc sắc về hình thức.”'],a:[0,2,3],w:'Câu chuyển ý tốt nối hai luận điểm một cách tự nhiên. “Sau đây em xin nói…” là văn nói, thiếu liên kết.'},
+{t:'write',q:'Viết <b>mở bài</b> cho đề: Phân tích chủ đề và nét đặc sắc nghệ thuật của đoạn trích Kiều báo ân Thúc Sinh (xem tab Giảng nhanh của ô “Điển tích, điển cố” để nhớ ngữ liệu).',checks:[['Giới thiệu tác giả Nguyễn Du, tác phẩm Truyện Kiều',.25],['Giới thiệu đoạn trích (Kiều báo ân Thúc Sinh)',.25],['Nêu nhận xét chung về nội dung (lòng biết ơn, trọng nghĩa)',.25],['Nêu nhận xét chung về nghệ thuật (lời thoại, điển cố…)',.25]],model:'Nguyễn Du – đại thi hào của dân tộc – đã để lại <i>Truyện Kiều</i>, kiệt tác thấm đẫm tinh thần nhân đạo. Trong đoạn trích kể cảnh Kiều báo ân Thúc Sinh, qua lời thoại vừa trang trọng vừa tha thiết cùng những điển cố hàm súc, Nguyễn Du đã khắc hoạ vẻ đẹp của một tấm lòng biết ơn, trọng nghĩa tình, đồng thời thể hiện khát vọng công lí “ở hiền gặp lành” của nhân dân.'}
+],
+cards:[
+['Bài văn có mấy luận điểm chính? Là gì?','2 luận điểm: <b>Chủ đề</b> (1,5đ) và <b>Nghệ thuật</b> (2,0đ). Trước đó là phần tóm tắt vị trí đoạn trích (0,5đ).'],
+['Luận điểm nghệ thuật cần tối thiểu mấy nét đặc sắc?','<b>2 nét</b>, mỗi nét có lí lẽ + bằng chứng + phân tích tác dụng.'],
+['Thử thách: Kể 5 nét nghệ thuật của truyện thơ Nôm.','Lục bát · tự sự kết hợp trữ tình · xây dựng nhân vật qua lời thoại/hành động · tả cảnh ngụ tình · ước lệ · điển cố · độc thoại nội tâm · tu từ.'],
+['Mở bài cần mấy ý?','Giới thiệu tác giả – tác phẩm – đoạn trích + nhận xét chung về nội dung và nghệ thuật.'],
+['Kết bài cần mấy ý?','Khẳng định lại giá trị nội dung + nghệ thuật; nêu bài học / cảm nghĩ của bản thân.'],
+['Làm sao có điểm “sáng tạo”?','So sánh, mở rộng với chi tiết khác trong tác phẩm hoặc tác phẩm khác; liên hệ với thực tiễn đời sống.'],
+['Thử thách: Viết 1 câu chuyển ý từ chủ đề sang nghệ thuật.','“Không chỉ sâu sắc về nội dung, đoạn trích còn để lại ấn tượng bởi những nét đặc sắc về nghệ thuật.”']
+]},
+
+/* 6 ----------------------------------------------------------- */
+{id:'tu-tu',name:'Biện pháp tu từ',sub:'Nhận diện & tác dụng',ic:'spark',
+lesson:`<p class="lead">Nhận ra biện pháp tu từ giúp em có “bằng chứng nghệ thuật” cho câu 4 và bài văn. Công thức trả lời: <b>Gọi tên + chỉ ra từ ngữ → tác dụng nội dung → tác dụng diễn đạt</b>.</p>
+<div class="box"><h3>Sáu biện pháp cần nhớ</h3>
+<table class="stack"><thead><tr><th>Biện pháp</th><th>Hiểu nhanh</th><th>Ví dụ</th><th>Tác dụng chung</th></tr></thead><tbody>
+<tr><td>So sánh</td><td>Đối chiếu A với B có nét giống nhau (như, là, tựa, khác nào…)</td><td>“Trẻ em như búp trên cành” (Hồ Chí Minh)</td><td>Gợi hình, gợi cảm, làm nổi bật đặc điểm</td></tr>
+<tr><td>Nhân hoá</td><td>Gán cho vật tính cách, hành động, cảm xúc của người</td><td>“Hoa ghen thua thắm liễu hờn kém xanh” (Truyện Kiều)</td><td>Sinh động, gần gũi, gợi cảm xúc</td></tr>
+<tr><td>Ẩn dụ</td><td>Gọi A bằng tên B dựa trên nét <b>tương đồng</b></td><td>“Mặt trời của mẹ, em nằm trên lưng” (Nguyễn Khoa Điềm)</td><td>Hàm súc, giàu sức gợi</td></tr>
+<tr><td>Hoán dụ</td><td>Gọi A bằng tên B có quan hệ <b>gần gũi</b> (bộ phận – toàn thể, vật chứa – vật bị chứa…)</td><td>“Áo chàm đưa buổi phân li” (Tố Hữu) – áo chàm chỉ người Việt Bắc</td><td>Ngắn gọn, gợi hình, nhấn mạnh đặc điểm</td></tr>
+<tr><td>Điệp ngữ</td><td>Lặp lại từ, cụm từ, câu, vần, âm</td><td>“Buồn trông…” lặp 4 lần trong Truyện Kiều</td><td>Nhấn mạnh, tạo nhịp điệu, tăng cảm xúc</td></tr>
+<tr><td>Chơi chữ</td><td>Dùng đặc điểm âm, nghĩa của từ (đồng âm, nói lái, điệp âm…) để tạo dí dỏm</td><td>“Lợi thì có lợi nhưng răng không còn” (ca dao)</td><td>Hài hước, hấp dẫn, thâm thuý</td></tr>
+</tbody></table></div>
+<div class="grid2">
+<div class="box"><h3>Phân biệt ẩn dụ – hoán dụ</h3>
+<p><b>Ẩn dụ</b> = <b>giống nhau</b>: “mặt trời của mẹ” – em bé quan trọng, ấm áp <i>như</i> mặt trời.</p>
+<p><b>Hoán dụ</b> = <b>gần nhau, đi liền nhau</b>: “bàn tay ta làm nên tất cả” – bàn tay (bộ phận) chỉ người lao động (toàn thể).</p>
+${TIP('Mẹo','Hỏi: “A và B có <b>giống</b> nhau không, hay chỉ <b>đi cùng</b> nhau?” Giống → ẩn dụ; đi cùng → hoán dụ.')}</div>
+<div class="box"><h3>Câu trả lời mẫu</h3>
+${V(`Hoa ghen thua thắm, liễu hờn kém xanh.`,'(Truyện Kiều)')}
+<div class="model">Câu thơ sử dụng biện pháp nhân hoá qua các từ “ghen”, “hờn” gán cho hoa, liễu. Biện pháp này cho thấy vẻ đẹp của Kiều vượt cả thiên nhiên, khiến thiên nhiên phải đố kị, đồng thời dự báo số phận éo le của nàng. Cách diễn đạt giúp câu thơ sinh động, giàu sức gợi.</div></div></div>`,
+prac:[
+{t:'mc',q:`“Hoa ghen thua thắm, liễu hờn kém xanh” sử dụng biện pháp tu từ chủ yếu nào?`,o:['So sánh','Nhân hoá','Hoán dụ','Chơi chữ'],a:1,w:'“Ghen”, “hờn” là cảm xúc của con người được gán cho hoa, liễu → <b>nhân hoá</b>.'},
+{t:'mc',q:`“Bàn tay ta làm nên tất cả / Có sức người sỏi đá cũng thành cơm” (Hoàng Trung Thông). Từ “bàn tay” là biện pháp gì?`,o:['Ẩn dụ','Hoán dụ','So sánh','Nhân hoá'],a:1,w:'“Bàn tay” là <b>bộ phận</b> dùng để chỉ <b>toàn thể</b> người lao động → quan hệ gần gũi → <b>hoán dụ</b>.'},
+{t:'mc',q:`“Mặt trời của bắp thì nằm trên đồi / Mặt trời của mẹ, em nằm trên lưng.” Cụm “mặt trời của mẹ” là:`,o:['Hoán dụ','Ẩn dụ','Điệp ngữ','Chơi chữ'],a:1,w:'Em bé được gọi là “mặt trời” vì <b>giống</b> mặt trời ở chỗ quý giá, ấm áp, là nguồn sống của mẹ → <b>ẩn dụ</b>.'},
+{t:'mc',q:`“Lợi thì có lợi nhưng răng không còn” (ca dao) dùng biện pháp nào?`,o:['Chơi chữ đồng âm','So sánh','Hoán dụ','Nhân hoá'],a:0,w:'“Lợi” vừa là lợi ích, vừa là lợi (nướu răng) → <b>chơi chữ</b> dùng từ đồng âm, tạo tiếng cười dí dỏm.'},
+{t:'mc',q:`Trong đoạn “Buồn trông cửa bể chiều hôm… / Buồn trông ngọn nước mới sa… / Buồn trông nội cỏ rầu rầu…”, việc lặp “Buồn trông” có tác dụng gì?`,o:['Làm câu thơ dài hơn','Nhấn mạnh nỗi buồn dâng lên lớp lớp, tạo nhịp điệu như những đợt sóng lòng','Tạo tiếng cười','Liệt kê sự vật'],a:1,w:'Điệp ngữ “Buồn trông” tạo âm hưởng trầm buồn, diễn tả nỗi buồn tăng dần của Kiều; mỗi lần “trông” là một nỗi lo khác nhau.'},
+{t:'match',q:'Nối ví dụ với biện pháp tu từ.',pairs:[['“Trẻ em như búp trên cành”','So sánh'],['“Áo chàm đưa buổi phân li”','Hoán dụ'],['“Hoa cười ngọc thốt đoan trang”','Ẩn dụ / ước lệ'],['“Khác nào Triệu Tử phá vòng Đương Dương”','So sánh (kết hợp điển cố)']],w:'Trong truyện thơ Nôm, so sánh thường đi cùng điển cố; ẩn dụ thường gắn với bút pháp ước lệ (lấy hoa, ngọc, mây, tuyết… tả người).'},
+{t:'write',q:`Phân tích tác dụng của biện pháp tu từ trong câu: “Vân Tiên tả đột hữu xông, / Khác nào Triệu Tử phá vòng Đương Dương.”`,checks:[['Gọi đúng tên: so sánh (từ “khác nào”)',.25],['Chỉ ra vế so sánh: Vân Tiên – Triệu Tử',.25],['Tác dụng nội dung: làm nổi bật sự dũng mãnh, tài giỏi; ngợi ca nhân vật',.5],['Tác dụng diễn đạt: sinh động, gợi hình, hào hùng',.25]],model:'Câu thơ dùng biện pháp so sánh qua từ “khác nào”, đặt Vân Tiên ngang hàng với danh tướng Triệu Tử. Hình ảnh “tả đột hữu xông” cùng phép so sánh làm nổi bật sự dũng mãnh, tài võ nghệ hơn người của chàng giữa vòng vây kẻ cướp, thể hiện niềm ngợi ca của tác giả. Đồng thời câu thơ trở nên sinh động, gợi không khí trận đánh hào hùng.'}
+],
+cards:[
+['Công thức trả lời câu hỏi tu từ?','Gọi tên + chỉ ra từ ngữ → tác dụng <b>nội dung</b> (làm nổi bật gì) → tác dụng <b>diễn đạt</b> (sinh động, gợi hình, nhạc tính…).'],
+['Ẩn dụ khác hoán dụ thế nào?','Ẩn dụ: dựa trên <b>sự giống nhau</b>.<br>Hoán dụ: dựa trên <b>quan hệ gần gũi</b> (bộ phận – toàn thể, dấu hiệu – sự vật…).'],
+['Thử thách: “Ngày xuân con én đưa thoi” – em thấy biện pháp gì?','Hình ảnh cánh én bay qua lại như con thoi dệt vải → so sánh ngầm / ẩn dụ: gợi thời gian trôi nhanh, mùa xuân rộn ràng.'],
+['Điệp ngữ có tác dụng gì?','Nhấn mạnh ý, cảm xúc; tạo nhịp điệu, nhạc tính; liên kết các câu thơ.'],
+['Thử thách: “Làn thu thủy nét xuân sơn” tả gì của Kiều?','Ẩn dụ ước lệ: mắt trong như nước mùa thu, lông mày thanh như dáng núi mùa xuân → vẻ đẹp sắc sảo, có hồn.'],
+['Chơi chữ có những cách nào?','Đồng âm · nói trại âm · điệp âm · nói lái · dùng từ đa nghĩa, đồng nghĩa, trái nghĩa · điệp thanh, điệp vần.']
+]},
+
+/* 7 ----------------------------------------------------------- */
+{id:'han-viet',name:'Từ Hán Việt',sub:'Nghĩa & cách dùng',ic:'han',
+lesson:`<p class="lead"><b>Từ Hán Việt</b> là từ mượn từ tiếng Hán, giữ nghĩa gốc nhưng đọc theo âm tiếng Việt và viết bằng chữ Latinh. Truyện thơ Nôm (nhất là <i>Truyện Kiều</i>) dùng rất nhiều từ Hán Việt.</p>
+<div class="box"><h3>Yếu tố Hán Việt đồng âm khác nghĩa & đa nghĩa</h3>
+<p>Cùng một âm có thể mang nhiều nghĩa khác nhau – cần dựa vào từ ghép để đoán nghĩa.</p>
+<table class="stack"><thead><tr><th>Yếu tố</th><th>Nghĩa</th><th>Từ chứa yếu tố</th></tr></thead><tbody>
+<tr><td>Thiên₁</td><td>trời</td><td>thiên nhiên, thiên thạch, thiên tai</td></tr>
+<tr><td>Thiên₂</td><td>nghìn</td><td>thiên niên kỉ, thiên lí mã</td></tr>
+<tr><td>Thiên₃</td><td>lệch về một phía</td><td>thiên vị, thiên kiến</td></tr>
+<tr><td>Phi₁</td><td>bay</td><td>phi công, phi cơ</td></tr>
+<tr><td>Phi₂</td><td>không, trái với</td><td>phi pháp, phi lí, phi nghĩa</td></tr>
+<tr><td>Gia₁</td><td>nhà</td><td>gia đình, gia tộc, gia sản</td></tr>
+<tr><td>Gia₂</td><td>thêm vào</td><td>gia vị, gia tăng, gia công</td></tr>
+<tr><td>Tử₁</td><td>chết</td><td>tử vong, tử trận</td></tr>
+<tr><td>Tử₂</td><td>con</td><td>thiên tử, tử tôn</td></tr>
+</tbody></table></div>
+<div class="grid2">
+<div class="box"><h3>Dùng từ Hán Việt để…</h3>
+<ul><li>Tạo sắc thái <b>trang trọng, tôn kính</b>: <i>phụ nữ</i> (thay “đàn bà”), <i>từ trần</i> (thay “chết”).</li>
+<li>Tạo sắc thái <b>tao nhã</b>, tránh thô tục: <i>hi sinh, mai táng</i>.</li>
+<li>Tạo không khí <b>cổ kính</b> trong văn chương: <i>thu thủy, xuân sơn, khuynh thành</i>.</li></ul></div>
+<div class="box"><h3>Tránh lạm dụng</h3>
+<p>Dùng từ Hán Việt không đúng chỗ làm câu văn nặng nề, thiếu tự nhiên, sai sắc thái.</p>
+<p class="note">✗ “Hôm nay phụ mẫu của tớ đi chợ.” → ✓ “Hôm nay bố mẹ tớ đi chợ.”<br>✗ “Bé nhi đồng đang chơi ở sân.” (thừa ý) → ✓ “Em bé đang chơi ở sân.”</p></div></div>`,
+prac:[
+{t:'mc',q:'Yếu tố “thiên” trong <b>thiên vị</b> có nghĩa là gì?',o:['Trời','Nghìn','Lệch về một phía','Dời đi'],a:2,w:'“Thiên vị” = nghiêng về một bên, không công bằng. Cùng nghĩa với “thiên kiến”.'},
+{t:'mc',q:'Từ nào có yếu tố “phi” mang nghĩa <b>bay</b>?',o:['Phi pháp','Phi công','Phi lí','Phi nghĩa'],a:1,w:'“Phi công” = người lái máy bay. Các từ còn lại “phi” nghĩa là <b>không, trái với</b>.'},
+{t:'match',q:'Nối từ với nghĩa của yếu tố in đậm.',pairs:[['<b>Gia</b> vị','thêm vào'],['<b>Gia</b> đình','nhà'],['<b>Thiên</b> niên kỉ','nghìn'],['<b>Tử</b> trận','chết'],['Thiên <b>tử</b>','con']],w:'Dựa vào nghĩa của cả từ để suy ra nghĩa của từng yếu tố.'},
+{t:'mc',q:'Câu nào dùng từ Hán Việt <b>chưa phù hợp</b>?',o:['Bác Hồ là vị lãnh tụ kính yêu của dân tộc.','Nhân dân tưởng nhớ các anh hùng đã hi sinh.','Con mèo nhà em vừa từ trần sáng nay.','Phụ nữ Việt Nam anh hùng, bất khuất.'],a:2,w:'“Từ trần” mang sắc thái trang trọng, chỉ dùng cho người được tôn kính. Dùng cho con mèo là sai sắc thái (trừ khi cố ý hài hước).'},
+{t:'mc',q:'Trong “Làn thu thủy, nét xuân sơn”, từ Hán Việt “thu thủy” có nghĩa là gì?',o:['Mùa thu năm nay','Nước mùa thu','Núi mùa xuân','Sông Thu Bồn'],a:1,w:'“Thu” = mùa thu, “thủy” = nước → “nước mùa thu”, ẩn dụ đôi mắt trong sáng. “Xuân sơn” = núi mùa xuân, chỉ nét lông mày.'},
+{t:'multi',q:'Những từ nào là từ Hán Việt? (Chọn tất cả)',o:['khuynh thành','nhà cửa','đoạn trường','ăn uống','phu nhân','cây cối'],a:[0,2,4],w:'“Khuynh thành” (nghiêng thành), “đoạn trường” (đứt ruột), “phu nhân” (vợ người có địa vị) là từ Hán Việt. Ba từ còn lại là từ thuần Việt.'}
+],
+cards:[
+['Từ Hán Việt là gì?','Từ mượn tiếng Hán, giữ nghĩa gốc, đọc theo <b>âm Hán Việt</b>, viết bằng chữ Latinh.'],
+['Thử thách: “Thiên” có mấy nghĩa? Cho ví dụ.','Trời (thiên nhiên) · nghìn (thiên niên kỉ) · lệch (thiên vị) · (ngoài ra: dời – thiên đô).'],
+['Thử thách: Phân biệt “phi” trong phi công và phi pháp.','Phi công: <b>bay</b>. Phi pháp: <b>không, trái</b> với pháp luật.'],
+['Từ Hán Việt tạo những sắc thái nào?','Trang trọng, tôn kính · tao nhã, tránh thô tục · cổ kính.'],
+['Tác hại khi lạm dụng từ Hán Việt?','Câu văn nặng nề, thiếu tự nhiên, sai sắc thái, khó hiểu.'],
+['Thử thách: “Đoạn trường” nghĩa là gì?','“Đoạn” = cắt đứt, “trường” = ruột → đứt ruột, nỗi đau đớn tột cùng. Tên gốc Truyện Kiều: <i>Đoạn trường tân thanh</i>.']
+]},
+
+/* 8 ----------------------------------------------------------- */
+{id:'cau-dan',name:'Câu & cách dẫn',sub:'Rút gọn · đặc biệt · trích dẫn',ic:'quote',
+lesson:`<p class="lead">Ba kiến thức nhỏ nhưng dùng mọi lúc: nhận biết <b>câu rút gọn</b>, <b>câu đặc biệt</b>, và <b>dẫn trực tiếp – gián tiếp</b> khi trích thơ trong bài viết.</p>
+<div class="grid2">
+<div class="box"><h3>Câu rút gọn</h3>
+<p>Câu <b>lược bỏ một số thành phần</b> (thường là chủ ngữ hoặc vị ngữ), có thể <b>khôi phục nhờ ngữ cảnh</b>.</p>
+<p class="note">— Bao giờ cậu về quê?<br>— <b>Chủ nhật này.</b> (→ Tớ về quê chủ nhật này.)</p>
+<p>Tác dụng: câu gọn hơn, tránh lặp từ, thông tin nhanh.</p></div>
+<div class="box"><h3>Câu đặc biệt</h3>
+<p>Câu <b>không cấu tạo theo mô hình chủ ngữ – vị ngữ</b>; do một từ hoặc cụm từ tạo thành.</p>
+<ul><li>Gọi đáp: <i>Mẹ ơi!</i></li><li>Bộc lộ cảm xúc: <i>Trời ơi!</i></li><li>Liệt kê, thông báo sự tồn tại: <i>Tiếng ve. Tiếng gió. Tiếng lá rơi.</i></li><li>Xác định thời gian, nơi chốn: <i>Một đêm mùa đông.</i></li></ul></div></div>
+<div class="box"><h3>Dẫn trực tiếp & dẫn gián tiếp</h3>
+<table class="stack"><thead><tr><th></th><th>Dẫn trực tiếp</th><th>Dẫn gián tiếp</th></tr></thead><tbody>
+<tr><td>Cách dẫn</td><td>Giữ <b>nguyên văn</b> lời nói / ý nghĩ</td><td><b>Thuật lại</b> theo lời của người viết</td></tr>
+<tr><td>Dấu hiệu</td><td>Đặt trong <b>dấu ngoặc kép</b>, thường sau dấu hai chấm</td><td>Không ngoặc kép; thường có <b>“rằng”, “là”</b></td></tr>
+<tr><td>Ví dụ</td><td>Vân Tiên khẳng định: “Làm ơn há dễ trông người trả ơn.”</td><td>Vân Tiên khẳng định rằng làm ơn thì không mong người khác trả ơn.</td></tr>
+</tbody></table>
+${TIP('Chuyển trực tiếp → gián tiếp','① Bỏ dấu hai chấm và ngoặc kép · ② Thêm “rằng/là” · ③ Đổi từ xưng hô cho hợp (tôi → anh ấy/cô ấy) · ④ Đổi từ chỉ thời gian, nơi chốn nếu cần (hôm nay → hôm ấy).')}
+${TIP('Trong bài thi','Bằng chứng thơ luôn dẫn <b>trực tiếp</b>, trong ngoặc kép. Khi trích dẫn tài liệu, cần ghi rõ tác giả, tác phẩm để tránh đạo văn.')}</div>`,
+prac:[
+{t:'mc',q:'— Ai giải được bài này? — <b>Lan.</b><br>Câu in đậm là kiểu câu gì?',o:['Câu đặc biệt','Câu rút gọn (lược vị ngữ)','Câu ghép','Câu cảm thán'],a:1,w:'Khôi phục được: “Lan giải được bài này.” → đây là <b>câu rút gọn</b>, lược vị ngữ. Câu đặc biệt thì <b>không thể</b> khôi phục thành chủ – vị.'},
+{t:'mc',q:'Câu nào là <b>câu đặc biệt</b>?',o:['Em đang học bài.','Một buổi chiều mùa thu.','Đi học thôi!','Hôm qua, mẹ mua sách.'],a:1,w:'“Một buổi chiều mùa thu.” chỉ là một cụm danh từ, không có chủ – vị, dùng để xác định thời gian. “Đi học thôi!” là câu rút gọn (lược chủ ngữ “chúng ta”).'},
+{t:'mc',q:'Câu nào là lời dẫn <b>gián tiếp</b>?',o:['Kiều nói: “Nghĩa nặng nghìn non.”','Kiều nói rằng ân nghĩa của Thúc Sinh nặng như nghìn ngọn núi.','“Nghĩa nặng nghìn non”, Kiều nói.','Kiều: “Nghĩa nặng nghìn non”.'],a:1,w:'Câu B thuật lại ý theo lời người viết, dùng “rằng”, không có ngoặc kép → <b>gián tiếp</b>.'},
+{t:'multi',q:'Khi chuyển lời dẫn trực tiếp sang gián tiếp, cần làm gì? (Chọn tất cả)',o:['Bỏ dấu ngoặc kép','Thêm “rằng” hoặc “là”','Giữ nguyên từ xưng hô “tôi”','Thay đổi từ xưng hô cho phù hợp','Thêm dấu chấm than'],a:[0,1,3],w:'Giữ nguyên “tôi” sẽ gây nhầm lẫn người nói. Ví dụ: Lan nói: “Tôi mệt.” → Lan nói rằng bạn ấy mệt.'},
+{t:'write',q:'Chuyển câu sau sang lời dẫn gián tiếp:<br><i>Mẹ dặn tôi: “Hôm nay con nhớ ôn bài Truyện Kiều nhé.”</i>',checks:[['Bỏ dấu hai chấm và ngoặc kép',.25],['Thêm từ “rằng” / “là”',.25],['Đổi “con” → “tôi”, “hôm nay” → “hôm ấy/hôm đó” (nếu cần)',.25]],model:'Mẹ dặn tôi <b>rằng hôm ấy tôi</b> nhớ ôn bài Truyện Kiều. <span class="note">(Hoặc: Mẹ dặn tôi là hôm nay phải nhớ ôn bài Truyện Kiều – nếu kể trong cùng ngày.)</span>'}
+],
+cards:[
+['Câu rút gọn khác câu đặc biệt ở đâu?','Câu rút gọn <b>khôi phục được</b> thành phần bị lược nhờ ngữ cảnh. Câu đặc biệt <b>vốn không có</b> cấu trúc chủ – vị.'],
+['Thử thách: “Mưa. Mưa mãi.” là câu gì? Tác dụng?','Câu đặc biệt – liệt kê, thông báo sự tồn tại của hiện tượng; gợi không khí, cảm xúc.'],
+['Dấu hiệu dẫn trực tiếp?','Nguyên văn lời nói/ý nghĩ, đặt trong <b>ngoặc kép</b>, thường sau dấu hai chấm.'],
+['Dấu hiệu dẫn gián tiếp?','Thuật lại bằng lời mình; <b>không</b> ngoặc kép; thường có “rằng”, “là”.'],
+['4 bước chuyển trực tiếp → gián tiếp?','Bỏ ngoặc kép · thêm “rằng/là” · đổi xưng hô · đổi từ chỉ thời gian, nơi chốn.'],
+['Thử thách: Khi đưa thơ làm bằng chứng trong bài văn, dùng cách dẫn nào?','Dẫn <b>trực tiếp</b> – chép đúng nguyên văn trong dấu ngoặc kép.']
+]},
+
+/* 9 ----------------------------------------------------------- */
+{id:'de-luyen',name:'Đề luyện tổng hợp',sub:'Làm thử 90 phút',ic:'clock',mock:true,
+lesson:`<p class="lead">Đề luyện theo đúng cấu trúc đề thi. Bấm giờ, làm bài vào các ô ở tab <b>Luyện tập</b>, rồi mở <b>hướng dẫn chấm</b> để tự đánh giá. Ngữ liệu dưới đây được chọn mới, không trùng các đề ôn.</p>
+<div class="box"><h3>Ngữ liệu</h3>
+<p class="note"><b>Lược dẫn:</b> Bị Mã Giám Sinh lừa bán vào lầu xanh, Kiều phẫn uất toan tự vẫn. Sợ mất vốn, Tú Bà vờ hứa gả nàng cho người tử tế rồi đưa ra ở lầu Ngưng Bích để chờ thực hiện âm mưu mới. Một mình nơi lầu vắng, Kiều nhớ về người yêu và cha mẹ.</p>
+${V(TK_LNB,'(Nguyễn Du, Truyện Kiều)')}
+<p class="note"><b>Chú thích:</b> <i>khoá xuân</i>: khoá kín tuổi xuân, ý nói Kiều bị giam lỏng · <i>chén đồng</i>: chén rượu thề nguyền cùng lòng · <i>tấm son</i>: tấm lòng son sắt, thủy chung · <i>quạt nồng ấp lạnh</i>: tích Hoàng Hương quạt gối mùa hè, ủ chăn mùa đông cho cha · <i>Sân Lai</i>: tích Lão Lai Tử già vẫn mặc áo sặc sỡ múa hát cho cha mẹ vui · <i>gốc tử</i>: cây tử trồng ở quê nhà, chỉ cha mẹ, quê hương.</p></div>
+<div class="box"><h3>Câu hỏi</h3>
+<ol><li>(0,5đ) Đoạn trích kể về nhân vật nào, trong hoàn cảnh nào?</li>
+<li>(0,5đ) Chỉ ra 01 câu thơ thể hiện nỗi nhớ của Kiều dành cho cha mẹ.</li>
+<li>(1,0đ) Phân tích tác dụng của điển cố trong hai câu: “Sân Lai cách mấy nắng mưa, / Có khi gốc tử đã vừa người ôm.”</li>
+<li>(2,0đ) Viết đoạn văn 5 – 7 câu phân tích 01 nét tính cách của Kiều qua bốn câu: “Tưởng người dưới nguyệt chén đồng… Tấm son gột rửa bao giờ cho phai.”</li>
+<li>(6,0đ) Viết bài văn nghị luận phân tích nội dung chủ đề và những nét đặc sắc về hình thức nghệ thuật của đoạn trích trên.</li></ol></div>`,
+prac:[
+{t:'write',q:'<b>Câu 1 (0,5đ).</b> Đoạn trích kể về nhân vật nào, trong hoàn cảnh nào?',checks:[['Có câu dẫn',.25],['Nêu đúng: Thúy Kiều, bị giam lỏng một mình ở lầu Ngưng Bích',.25]],model:'Đoạn trích kể về nhân vật <b>Thúy Kiều</b> trong hoàn cảnh nàng <b>bị Tú Bà giam lỏng ở lầu Ngưng Bích</b>, một mình nơi đất khách, chờ âm mưu mới của mụ.'},
+{t:'write',q:'<b>Câu 2 (0,5đ).</b> Chỉ ra 01 câu thơ thể hiện nỗi nhớ của Kiều dành cho cha mẹ.',checks:[['Có câu dẫn',.25],['Trích đúng 1 câu trong 4 câu cuối, có ngoặc kép',.25]],model:'Câu thơ thể hiện nỗi nhớ của Kiều dành cho cha mẹ là: “Xót người tựa cửa hôm mai” <span class="note">(hoặc “Quạt nồng ấp lạnh những ai đó giờ?”, “Sân Lai cách mấy nắng mưa”, “Có khi gốc tử đã vừa người ôm”)</span>.'},
+{t:'write',q:'<b>Câu 3 (1,0đ).</b> Phân tích tác dụng của điển cố trong hai câu: “Sân Lai cách mấy nắng mưa, / Có khi gốc tử đã vừa người ôm.”',checks:[['Chỉ ra điển cố “Sân Lai”, “gốc tử”',.25],['Tác dụng nội dung: nỗi day dứt vì xa cách, không phụng dưỡng được cha mẹ; lo cha mẹ già yếu → lòng hiếu thảo',.5],['Tác dụng diễn đạt: hàm súc, trang trọng, giàu sức gợi',.25]],model:'Điển cố được sử dụng là “Sân Lai” và “gốc tử”. “Sân Lai” gợi tích Lão Lai Tử hết lòng làm vui cha mẹ, “gốc tử” chỉ cha mẹ nơi quê nhà; cụm “cách mấy nắng mưa” và hình ảnh cây “đã vừa người ôm” gợi thời gian xa cách dằng dặc, cha mẹ ngày một già yếu. Qua đó, Kiều bộc lộ nỗi day dứt vì không được ở bên phụng dưỡng song thân, làm nổi bật tấm lòng hiếu thảo của nàng. Đồng thời, điển cố giúp lời thơ hàm súc, trang trọng mà vẫn thấm đẫm cảm xúc.'},
+{t:'write',q:'<b>Câu 4 (2,0đ).</b> Viết đoạn văn 5 – 7 câu phân tích 01 nét tính cách của Kiều qua bốn câu: “Tưởng người dưới nguyệt chén đồng / Tin sương luống những rày trông mai chờ / Bên trời góc bể bơ vơ / Tấm son gột rửa bao giờ cho phai.”',checks:[['Đoạn văn 5 – 7 câu',.25],['Diễn đạt rõ, dưới 3 lỗi',.25],['Nêu rõ 1 nét tính cách (thủy chung)',.5],['Có bằng chứng trích dẫn',.5],['Phân tích bằng chứng thuyết phục',.5]],model:'(1) Bốn câu thơ cho thấy Thúy Kiều là người con gái <b>thủy chung, son sắt</b> trong tình yêu. (2) Một mình nơi lầu Ngưng Bích, người đầu tiên nàng nhớ đến là Kim Trọng với kỉ niệm thề nguyền “dưới nguyệt chén đồng”. (3) Cụm từ “rày trông mai chờ” gợi hình ảnh Kim Trọng ngày ngày ngóng tin, cho thấy Kiều luôn đặt mình vào vị trí người yêu để thương nhớ. (4) Đặc biệt, câu hỏi tu từ “Tấm son gột rửa bao giờ cho phai” vừa khẳng định tấm lòng son sắt không bao giờ phai nhạt, vừa chất chứa nỗi xót xa vì nàng không còn giữ được lời thề. (5) Trong hoàn cảnh “bơ vơ” nơi “bên trời góc bể”, tấm lòng ấy càng đáng trân trọng. (6) Qua đó, Nguyễn Du bày tỏ niềm thương cảm và ngợi ca vẻ đẹp tâm hồn của Kiều.',count:true},
+{t:'write',q:'<b>Phần Làm văn (6,0đ).</b> Lập dàn ý (hoặc viết cả bài) phân tích chủ đề và nét đặc sắc nghệ thuật của đoạn trích.',checks:[['Mở bài – kết bài đầy đủ, xác định đúng vấn đề',1.0],['Tóm tắt vị trí đoạn trích (nhân vật, sự việc, nguyên nhân)',.5],['Luận điểm chủ đề: nêu chủ đề + lí lẽ + bằng chứng',1.5],['Luận điểm nghệ thuật: 2 nét đặc sắc + bằng chứng + tác dụng',2.0],['Chính tả, từ nối, so sánh mở rộng, liên hệ đời sống',1.0]],model:`<b>Mở bài:</b> Giới thiệu Nguyễn Du, <i>Truyện Kiều</i>; đoạn trích Kiều ở lầu Ngưng Bích – bức tranh tâm trạng cô đơn, buồn tủi và tấm lòng thủy chung, hiếu thảo của Kiều, tiêu biểu cho nghệ thuật tả cảnh ngụ tình.<br>
+<b>Thân bài:</b><br>① <i>Vị trí:</i> sau khi bị lừa bán, toan tự vẫn, Kiều bị Tú Bà giam lỏng ở lầu Ngưng Bích.<br>
+② <i>Chủ đề:</i> tâm trạng cô đơn, buồn tủi và tấm lòng thủy chung, hiếu thảo của Kiều.<br>
+– Lí lẽ 1: cảnh mênh mông, hoang vắng làm nổi bật nỗi cô đơn (“bốn bề bát ngát”, “cát vàng cồn nọ bụi hồng dặm kia”, “mây sớm đèn khuya”).<br>
+– Lí lẽ 2: nhớ Kim Trọng – thủy chung (“tấm son gột rửa bao giờ cho phai”); nhớ cha mẹ – hiếu thảo (“xót người tựa cửa”, “quạt nồng ấp lạnh”). Kiều nhớ người yêu trước, cha mẹ sau là hợp lí vì nàng đã bán mình chuộc cha, còn với Kim Trọng nàng thấy mình phụ lời thề.<br>
+③ <i>Nghệ thuật:</i><br>– Tả cảnh ngụ tình: cảnh thấm tâm trạng (“nửa tình nửa cảnh như chia tấm lòng”).<br>– Ngôn ngữ độc thoại nội tâm, từ láy “bát ngát”, “bẽ bàng”, “bơ vơ” gợi cảm xúc.<br>– Điển cố “quạt nồng ấp lạnh”, “Sân Lai”, “gốc tử” hàm súc, trang trọng.<br>
+<b>Kết bài:</b> khẳng định giá trị nhân đạo và tài năng miêu tả nội tâm của Nguyễn Du; liên hệ: trân trọng gia đình, biết ơn cha mẹ khi còn ở bên.<br>
+<span class="note">Sáng tạo: so sánh với đoạn “Buồn trông cửa bể chiều hôm…” cùng nằm trong đoạn trích lầu Ngưng Bích.</span>`}
+],
+cards:[
+['Chủ đề đoạn Kiều ở lầu Ngưng Bích?','Tâm trạng <b>cô đơn, buồn tủi</b> và tấm lòng <b>thủy chung</b> (với Kim Trọng), <b>hiếu thảo</b> (với cha mẹ) của Kiều.'],
+['Thử thách: “Nửa tình nửa cảnh như chia tấm lòng” nói lên nghệ thuật gì?','Tả cảnh ngụ tình – cảnh và tình hoà quyện; lòng Kiều bị chia xé như cảnh vật.'],
+['Vì sao Kiều nhớ Kim Trọng trước, cha mẹ sau?','Với cha mẹ, Kiều đã phần nào báo hiếu bằng việc bán mình chuộc cha; với Kim Trọng, nàng thấy mình phụ lời thề nên day dứt hơn.'],
+['Thử thách: Chỉ ra 3 từ láy gợi tâm trạng trong đoạn.','“bát ngát”, “bẽ bàng”, “bơ vơ” – gợi sự mênh mông, tủi hổ, lẻ loi.'],
+['Liên hệ đời sống từ đoạn trích?','Trân trọng tình cảm gia đình, biết ơn và quan tâm cha mẹ khi còn ở bên; giữ chữ tín trong các mối quan hệ.']
+]}
+];
+
+/* ================= ILLUSTRATIONS ================= */
+const ILL={
+bee:`<svg viewBox="0 0 120 100"><path d="M8 78c18-4 22-22 40-20" fill="none" stroke="#F2A93B" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round"/><ellipse cx="58" cy="30" rx="17" ry="12" fill="#E8F6FF" stroke="#7FB4D8" stroke-width="2.5" transform="rotate(-25 58 30)"/><ellipse cx="80" cy="28" rx="17" ry="12" fill="#E8F6FF" stroke="#7FB4D8" stroke-width="2.5" transform="rotate(22 80 28)"/><ellipse cx="72" cy="58" rx="30" ry="23" fill="#FFC233" stroke="#5A2E00" stroke-width="3"/><path d="M60 37v42M74 35v46M88 39v38" stroke="#5A2E00" stroke-width="6"/><circle cx="96" cy="52" r="3" fill="#5A2E00"/><path d="M92 62q5 4 9-1" fill="none" stroke="#5A2E00" stroke-width="2.5" stroke-linecap="round"/><path d="M96 38q2-12 10-14M90 37q-1-12 4-16" fill="none" stroke="#5A2E00" stroke-width="2.5" stroke-linecap="round"/><circle cx="106" cy="24" r="3" fill="#5A2E00"/><circle cx="94" cy="21" r="3" fill="#5A2E00"/><path d="M42 60l-8 3" stroke="#5A2E00" stroke-width="3" stroke-linecap="round"/></svg>`,
+book:`<svg viewBox="0 0 120 100"><path d="M60 30C46 20 28 20 12 24v56c16-4 34-4 48 6z" fill="#FFFDF5" stroke="#C45A08" stroke-width="3" stroke-linejoin="round"/><path d="M60 30c14-10 32-10 48-6v56c-16-4-34-4-48 6z" fill="#FFF3D0" stroke="#C45A08" stroke-width="3" stroke-linejoin="round"/><path d="M22 38c10-2 20-1 28 3M22 48c10-2 20-1 28 3M22 58c10-2 20-1 28 3M70 41c8-4 18-5 28-3M70 51c8-4 18-5 28-3M70 61c8-4 18-5 28-3" stroke="#F2B44B" stroke-width="2.5" stroke-linecap="round"/><path d="M96 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFC233"/><path d="M20 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFA41B"/></svg>`,
+scroll:`<svg viewBox="0 0 120 100"><rect x="26" y="18" width="68" height="64" rx="4" fill="#FFF5D6" stroke="#C45A08" stroke-width="3"/><rect x="16" y="10" width="88" height="14" rx="7" fill="#FFC233" stroke="#C45A08" stroke-width="3"/><rect x="16" y="76" width="88" height="14" rx="7" fill="#FFC233" stroke="#C45A08" stroke-width="3"/><path d="M38 36h44M38 46h44M38 56h30" stroke="#E09A3A" stroke-width="3" stroke-linecap="round"/><polygon points="82,56 90,60.5 90,69.5 82,74 74,69.5 74,60.5" fill="#FFA41B"/></svg>`,
+quill:`<svg viewBox="0 0 120 100"><path d="M30 88c10-30 34-62 70-80-8 26-26 52-58 70z" fill="#FFF7DF" stroke="#C45A08" stroke-width="3" stroke-linejoin="round"/><path d="M34 84C52 58 70 38 96 14" stroke="#E09A3A" stroke-width="2.5"/><path d="M48 66l-8-6M58 54l-8-7M68 42l-8-7" stroke="#F2B44B" stroke-width="2"/><rect x="66" y="70" width="34" height="22" rx="6" fill="#5A3A1A"/><rect x="72" y="64" width="22" height="9" rx="3" fill="#8A5A2A"/><path d="M14 92h96" stroke="#F2B44B" stroke-width="3" stroke-linecap="round"/></svg>`,
+key:`<svg viewBox="0 0 120 100"><polygon points="36,14 60,28 60,56 36,70 12,56 12,28" fill="#FFC233" stroke="#C45A08" stroke-width="3"/><polygon points="36,30 46,36 46,48 36,54 26,48 26,36" fill="#FFF9EA" stroke="#C45A08" stroke-width="3"/><path d="M58 48l50 30" stroke="#C45A08" stroke-width="9" stroke-linecap="round"/><path d="M58 48l50 30" stroke="#FFC233" stroke-width="4" stroke-linecap="round"/><path d="M90 67l-6 10M100 73l-6 10" stroke="#C45A08" stroke-width="6" stroke-linecap="round"/><path d="M98 12l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#FFA41B"/></svg>`,
+target:`<svg viewBox="0 0 120 100"><circle cx="54" cy="54" r="38" fill="#FFF3D0" stroke="#C45A08" stroke-width="3"/><circle cx="54" cy="54" r="26" fill="#FFC233"/><circle cx="54" cy="54" r="14" fill="#FFF9EA"/><circle cx="54" cy="54" r="6" fill="#F27F0C"/><path d="M56 52l44-36" stroke="#5A2E00" stroke-width="4" stroke-linecap="round"/><path d="M100 16l-12 2 10 10z" fill="#F27F0C" stroke="#5A2E00" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+bulb:`<svg viewBox="0 0 120 100"><path d="M60 8a28 28 0 0 0-16 51c3 3 5 7 5 11h22c0-4 2-8 5-11A28 28 0 0 0 60 8z" fill="#FFE27A" stroke="#C45A08" stroke-width="3"/><path d="M52 52l8-12 8 12" fill="none" stroke="#F27F0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="48" y="72" width="24" height="7" rx="3" fill="#C9B79C"/><rect x="50" y="80" width="20" height="7" rx="3" fill="#B09A7C"/><path d="M18 36h-10M112 36h-10M24 12l-8-6M96 12l8-6M22 60l-8 6M98 60l8 6" stroke="#FFA41B" stroke-width="4" stroke-linecap="round"/></svg>`,
+jar:`<svg viewBox="0 0 120 100"><rect x="34" y="8" width="52" height="12" rx="4" fill="#C45A08"/><path d="M38 20h44c8 6 12 16 12 28v28c0 10-8 18-18 18H44c-10 0-18-8-18-18V48c0-12 4-22 12-28z" fill="#FFB21E" stroke="#C45A08" stroke-width="3"/><path d="M38 20h44c-2 6-8 6-10 12-2 5-8 5-9 0-2-6-8-4-10 2-2 5-8 4-8-2s-4-6-7-12z" fill="#FFD45E"/><polygon points="60,46 74,54 74,70 60,78 46,70 46,54" fill="#FFF7DF" stroke="#C45A08" stroke-width="2.5"/><path d="M54 62l4 4 8-9" fill="none" stroke="#F27F0C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 58c0 8 2 14 6 18" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+clock:`<svg viewBox="0 0 120 100"><rect x="52" y="4" width="16" height="10" rx="3" fill="#C45A08"/><circle cx="60" cy="56" r="38" fill="#FFF9EA" stroke="#C45A08" stroke-width="4"/><circle cx="60" cy="56" r="30" fill="#FFE9A8"/><path d="M60 56V34M60 56l14 10" stroke="#5A2E00" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="56" r="4" fill="#F27F0C"/><path d="M92 22l8-8" stroke="#C45A08" stroke-width="5" stroke-linecap="round"/></svg>`,
+han:`<svg viewBox="0 0 120 100"><rect x="22" y="10" width="76" height="80" rx="10" fill="#FFF3D0" stroke="#C45A08" stroke-width="3"/><rect x="30" y="18" width="60" height="64" rx="6" fill="none" stroke="#F2B44B" stroke-width="2" stroke-dasharray="4 4"/><text x="60" y="67" text-anchor="middle" font-size="44" font-family="serif" font-weight="700" fill="#C45A08">漢</text><circle cx="98" cy="84" r="12" fill="#FFC233" stroke="#C45A08" stroke-width="2.5"/></svg>`,
+quote:`<svg viewBox="0 0 120 100"><path d="M14 18h70a10 10 0 0 1 10 10v34a10 10 0 0 1-10 10H46L28 88V72H14A10 10 0 0 1 4 62V28a10 10 0 0 1 10-10z" fill="#FFF3D0" stroke="#C45A08" stroke-width="3"/><path d="M30 52c0-10 4-15 10-17M50 52c0-10 4-15 10-17" stroke="#F27F0C" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="33" cy="50" r="5" fill="#F27F0C"/><circle cx="53" cy="50" r="5" fill="#F27F0C"/><path d="M98 40h16a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4h-4v8l-8-8h-4" fill="#FFC233" stroke="#C45A08" stroke-width="2.5"/></svg>`,
+map:`<svg viewBox="0 0 120 100"><path d="M10 22l30-10 40 10 30-10v66l-30 10-40-10-30 10z" fill="#FFF3D0" stroke="#C45A08" stroke-width="3" stroke-linejoin="round"/><path d="M40 12v66M80 22v66" stroke="#F2B44B" stroke-width="2.5"/><path d="M22 66c10-6 18-20 32-18s22 14 40-6" fill="none" stroke="#F27F0C" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/><polygon points="94,30 101,34 101,42 94,46 87,42 87,34" fill="#FFC233" stroke="#C45A08" stroke-width="2.5"/></svg>`};
+const ILLSET={'de-thi':['map','target','clock','bee'],'tho-nom':['book','scroll','bee'],'dien-co':['key','scroll','book'],'doan-van':['quill','bee','scroll'],'bai-van':['scroll','quill','book'],'tu-tu':['bee','book','quill'],'han-viet':['han','book','scroll'],'cau-dan':['quote','quill','bee'],'de-luyen':['clock','book','scroll']};
+
+/* ================= PARALLAX ================= */
+const PX=[[4,14,90,1.2,'#FFC233'],[86,10,120,.6,'#FFA41B'],[12,58,60,1.8,'#FFD45E'],[90,52,80,1.4,'#FFC233'],[46,4,46,2.2,'#FFE08A'],[70,84,110,.8,'#FFD45E'],[22,90,70,1.5,'#FFA41B'],[60,40,36,2.6,'#FFC233'],[96,92,54,2,'#FFE08A'],[2,36,40,2.4,'#FFA41B'],[34,70,30,3,'#FFC233']];
+function buildPara(){$('#para').innerHTML=PX.map(([x,y,w,d,c],k)=>`<span data-d="${d}" style="left:${x}%;top:${y}%;width:${w}px;margin-left:${-w/2}px;opacity:${(.18+.1*d).toFixed(2)}"><svg viewBox="0 0 100 115"><polygon points="50,2 98,29.5 98,85.5 50,113 2,85.5 2,29.5" fill="${c}" ${k%3===0?'fill-opacity=".25" stroke="'+c+'" stroke-width="6"':''}/><polygon points="50,14 86,35 86,44 50,24 14,44 14,35" fill="#fff" opacity=".5"/></svg></span>`).join('')}
+let pmx=0,pmy=0,pRaf=0;
+function paraTick(){pRaf=0;if($('#menu').classList.contains('hidden'))return;const sy=scrollY;
+  document.querySelectorAll('#para span').forEach(sp=>{const d=+sp.dataset.d;sp.style.transform=`translate3d(${(pmx*d*26).toFixed(1)}px,${(pmy*d*26-sy*d*.22).toFixed(1)}px,0)`});
+  document.querySelectorAll('#hive .px').forEach(el=>{const d=+el.dataset.d;el.style.transform=`translate3d(${(pmx*d*30).toFixed(1)}px,${(pmy*d*24-sy*(d-1)*.12).toFixed(1)}px,0) rotate(${(pmx*d*3).toFixed(2)}deg)`})}
+const paraReq=()=>{if(!pRaf)pRaf=requestAnimationFrame(paraTick)};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('pointermove',e=>{pmx=e.clientX/innerWidth-.5;pmy=e.clientY/innerHeight-.5;paraReq()},{passive:true});addEventListener('scroll',paraReq,{passive:true});
+  addEventListener('deviceorientation',e=>{if(e.gamma==null)return;pmx=Math.max(-.5,Math.min(.5,e.gamma/60));pmy=Math.max(-.5,Math.min(.5,(e.beta-40)/80));paraReq()},{passive:true})}
+
+/* ================= STATE ================= */
+let P=store.get('prog',{});
+const prog=id=>(P[id]=P[id]||{ok:[],known:[]});
+const saveP=()=>store.set('prog',P);
+const autoCount=t=>t.prac.filter(x=>x.t!=='write').length;
+function pct(t){const p=prog(t.id);const tot=autoCount(t)+t.cards.length+(t.mock?t.prac.length:0);const got=p.ok.length+p.known.length+(t.mock?(p.wrote||[]).length:0);return tot?Math.round(got/tot*100):0}
+
+/* ================= INTRO ================= */
+function buildComb(){
+  const s=$('#combSvg'),W=innerWidth,H=innerHeight,r=34,w=r*Math.sqrt(3),h=r*1.5;let out='';let i=0;
+  const cx=W/2,cy=H/2;
+  for(let y=-r;y<H+r;y+=h){const odd=Math.round((y+r)/h)%2;for(let x=(odd?w/2:0)-w;x<W+w;x+=w){
+    const d=Math.hypot(x-cx,y-cy);const max=Math.hypot(cx,cy);const op=Math.max(.05,.55-d/max*.6);
+    const pts=[0,1,2,3,4,5].map(k=>{const a=Math.PI/180*(60*k-90);return (x+r*.92*Math.cos(a)).toFixed(1)+','+(y+r*.92*Math.sin(a)).toFixed(1)}).join(' ');
+    const fill=(i%5===0)?'#FFC233':'#fff';
+    out+=`<polygon class="c" points="${pts}" fill="${fill}" fill-opacity="${(op*.9).toFixed(2)}" stroke="#F7931E" stroke-opacity="${op.toFixed(2)}" stroke-width="2" style="animation-delay:${(d/max*1100).toFixed(0)}ms"/>`;i++}}
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=out;
+}
+let introDone=false;
+function endIntro(){if(introDone)return;introDone=true;const el=$('#intro');el.classList.add('out');setTimeout(()=>{el.remove()},950);route(true)}
+
+/* ================= MENU / HIVE ================= */
+function layoutHive(){
+  const hive=$('#hive'),menu=$('#menu'),head=$('.mhead');const cs=getComputedStyle(menu);
+  const cw=menu.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const spread=cw>=980;menu.classList.toggle('wide',spread);hive.classList.toggle('spread',spread);
+  const cell=(t,k,pos)=>{const p=pct(t);return `<div class="cell" style="--i:${k};${pos||''}"><div class="px" data-d="${[1.5,.8,1.25,.6,1,1.45,.85,1.2,.7][k%9]}"><div class="bob"><button class="hx" type="button" data-go="${t.id}" aria-label="${t.name} – ${p}%"><span class="in">${icon(t.ic)}<span class="t">${t.name}</span><span class="s">${t.sub}</span></span>${p?`<span class="full">${p}%</span>`:''}</button></div></div></div>`};
+  let html='',hw,g=0;
+  if(spread){
+    const W=Math.min(cw,1500);hw=Math.max(170,Math.min(232,W*.15));const hh=hw*1.1547;const headH=head.offsetHeight;
+    const ya=hh/2+4,y1=headH+34+hh/2,y2=y1+hh*.88,yb=(ya+y2)/2;
+    const P=[[.085,ya],[.195,yb],[.085,y2],[.40,y1],[.60,y1],[.915,ya],[.805,yb],[.915,y2],[.5,y2]];
+    hive.style.cssText=`--hw:${hw}px;--hh:${hh}px;width:${W}px;height:${y2+hh/2+24}px;margin-top:${-headH}px`;
+    html=T.map((t,k)=>cell(t,k,`left:${(P[k][0]*W-hw/2).toFixed(1)}px;top:${(P[k][1]-hh/2).toFixed(1)}px`)).join('');
+  }else{
+    const avail=Math.min(cw-8,1120);let pattern;
+    if(avail>=700){g=30;pattern=[4,3,2];hw=Math.min(236,(avail-3*g)/4)}
+    else{g=18;pattern=[2,1,2,1,2,1];hw=Math.min(210,(avail-g-16)/2)}
+    hive.style.cssText=`--hw:${hw}px;--hh:${hw*1.1547}px;--g:${g}px`;
+    let k=0;for(const n of pattern){if(k>=T.length)break;html+='<div class="row">';for(let j=0;j<n&&k<T.length;j++,k++)html+=cell(T[k],k);html+='</div>'}
+  }
+  hive.innerHTML=html;
+  const all=T.reduce((s,t)=>s+pct(t),0)/T.length;$('#totBar').style.width=all+'%';$('#totTxt').textContent=Math.round(all)+'%';
+}
+function showMenu(animate){
+  $('#topic').classList.add('hidden');const m=$('#menu');m.classList.remove('hidden','leaving');
+  layoutHive();m.classList.remove('go');void m.offsetWidth;m.classList.add('go');window.scrollTo(0,0);
+}
+
+/* ================= TOPIC ================= */
+let cur=null,tab='lesson';
+function openTopic(id,t2){
+  cur=T.find(t=>t.id===id);if(!cur){showMenu();return}
+  $('#menu').classList.add('hidden');const tp=$('#topic');tp.classList.remove('hidden','enter');void tp.offsetWidth;tp.classList.add('enter');
+  $('#tTitle').textContent=cur.name;tab=t2||'lesson';renderTab();window.scrollTo(0,0);
+}
+function updProg(){$('#tProg').textContent='Mật: '+pct(cur)+'%'}
+function renderTab(){
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));moveInd();
+  const pane=$('#pane');pane.style.animation='none';void pane.offsetWidth;pane.style.animation='';
+  if(tab==='lesson'){pane.innerHTML=cur.lesson+`<div class="acts"><button class="btn" type="button" data-tab="prac">Sang phần Luyện tập →</button></div>`;reveal(pane)}
+  if(tab==='prac')renderPrac(pane);
+  if(tab==='cards')renderCards(pane);
+  updProg();
+}
+
+/* ---------- practice ---------- */
+let qi=0,qs={};
+const KINDS={mc:'Trắc nghiệm',multi:'Chọn nhiều đáp án',order:'Sắp xếp thứ tự',match:'Nối cột',write:'Tự luận · tự chấm'};
+function renderPrac(pane){
+  const p=prog(cur.id);qs={};p.ok.forEach(i=>qs[i]='ok');(p.wrote||[]).forEach(i=>qs[i]='done');
+  const head=cur.mock?`<div class="timer"><span>Thời gian còn lại</span><b id="tmr">90:00</b><button class="btn" type="button" id="tmGo">Bắt đầu</button><button class="btn ghost" type="button" id="tmRs">Đặt lại</button></div>`
+  :`<p class="lead" style="max-width:780px;margin-inline:auto">Làm từng câu một. Mỗi lần em trả lời, một ô mật sẽ xoay tròn rồi bay về tổ ngay dưới câu hỏi. Lấp đầy cả tổ nhé!</p>`;
+  pane.innerHTML=head+`<div class="stage"><div id="qcard" class="q"></div><div class="qnav"><button class="btn ghost" type="button" id="qPrev">‹ Câu trước</button><button class="btn" type="button" id="qNext">Câu tiếp ›</button></div></div>`;
+  $('#qPrev').onclick=()=>{if(qi>0)showQ(qi-1,-1)};
+  $('#qNext').onclick=()=>showQ(qi+1,1);
+  const first=cur.prac.findIndex((_,i)=>!qs[i]);showQ(first<0?0:first,1);
+  if(cur.mock)initTimer();
+}
+function drawSlots(landing){
+  const n=cur.prac.length;
+  $('#slots').innerHTML=cur.prac.map((_,i)=>`<button type="button" class="slot ${qs[i]||''} ${i===qi?'cur':''} ${i===landing?'land':''}" data-i="${i}" aria-label="Câu ${i+1}${qs[i]==='ok'?' – đúng':qs[i]==='no'?' – chưa đúng':qs[i]==='done'?' – đã làm':''}"><span>${i+1}</span></button>`).join('');
+  $('#slots').querySelectorAll('.slot').forEach(b=>b.onclick=()=>showQ(+b.dataset.i,+b.dataset.i>=qi?1:-1));
+  const done=Object.keys(qs).length,ok=Object.values(qs).filter(v=>v==='ok').length;
+  $('#slotcap').textContent=`Đã làm ${done}/${n} câu`+(ok?` · ${ok} câu đúng`:'');
+}
+function showQ(i,dir){
+  const card=$('#qcard');const n=cur.prac.length;
+  $('#qNext').classList.remove('pulse');
+  if(i>=n){qi=n;showSummary(dir);return}
+  qi=i;const it=cur.prac[i];
+  card.innerHTML=`<div class="qh"><span class="num">Câu ${i+1}/${n}</span><span class="kind">${KINDS[it.t]}</span></div><div class="qt">${it.q}</div><div class="slots" id="slots"></div><div class="slotcap" id="slotcap"></div><div class="body"></div>`;
+  card.className='q';void card.offsetWidth;card.classList.add(dir<0?'qin-l':'qin-r');
+  buildItem(it,i);drawSlots();
+  $('#qPrev').disabled=i===0;$('#qNext').disabled=false;$('#qNext').textContent=i===n-1?'Xem kết quả ›':'Câu tiếp ›';
+  const top=$('.stage').getBoundingClientRect().top;if(top<0||top>innerHeight*.6)window.scrollTo({top:scrollY+top-150,behavior:'smooth'});
+}
+function showSummary(){
+  const n=cur.prac.length,card=$('#qcard');const ok=Object.values(qs).filter(v=>v==='ok').length,done=Object.keys(qs).length;
+  const auto=autoCount(cur);const wrong=cur.prac.findIndex((_,i)=>qs[i]==='no'),miss=cur.prac.findIndex((_,i)=>!qs[i]);
+  card.innerHTML=`<div class="slots" id="slots"></div><div class="slotcap" id="slotcap"></div><div class="sum"><div class="ill">${ILL.jar}</div><h3 style="font-size:28px">${miss<0?'Hoàn thành tổ ong!':'Còn vài ô trống'}</h3>
+  ${auto?`<div class="big">${ok}/${auto}</div><p>câu trắc nghiệm trả lời đúng</p>`:`<div class="big">${done}/${n}</div><p>câu đã làm và tự chấm</p>`}
+  <p class="note">${miss>=0?`Em còn bỏ qua câu ${miss+1}.`:wrong>=0?'Hãy làm lại những câu chưa đúng để lấp đầy mật nhé.':'Tuyệt vời! Ôn tiếp bằng thẻ kĩ năng để nhớ lâu hơn.'}</p>
+  <div class="acts">${miss>=0?`<button class="btn" type="button" data-q="${miss}">Làm câu ${miss+1}</button>`:''}${wrong>=0?`<button class="btn" type="button" data-q="${wrong}">Làm lại câu chưa đúng</button>`:''}<button class="btn ghost" type="button" data-q="0">Xem lại từ đầu</button><button class="btn ghost" type="button" data-tab="cards">Sang Thẻ kĩ năng ›</button></div></div>`;
+  card.className='q';void card.offsetWidth;card.classList.add('qin-r');
+  card.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>showQ(+b.dataset.q,-1));
+  $('#qNext').disabled=true;$('#qPrev').disabled=false;drawSlots();
+}
+function report(i,ok){
+  const prev=qs[i];
+  if(ok===null){if(prev)return;qs[i]='done';if(cur.mock){const p=prog(cur.id);p.wrote=p.wrote||[];if(!p.wrote.includes(i)){p.wrote.push(i);saveP();updProg()}}}
+  else{qs[i]=ok?'ok':(prev==='ok'?'ok':'no');if(ok)markOk(i)}
+  flyHex(i,ok!==false);$('#qNext').classList.add('pulse');
+}
+function flyHex(i,good){
+  const slot=$(`#slots .slot[data-i="${i}"]`),card=$('#qcard');
+  if(!slot||matchMedia('(prefers-reduced-motion: reduce)').matches||!card.animate){drawSlots(i);return}
+  const c=card.getBoundingClientRect(),t=slot.getBoundingClientRect();
+  const sx=c.left+c.width/2-42,sy=Math.max(80,Math.min(c.top+c.height/2,innerHeight/2))-48;
+  const tx=t.left+t.width/2-42,ty=t.top+t.height/2-48;
+  const el=document.createElement('div');el.className='fly';
+  el.innerHTML=`<svg viewBox="0 0 84 97"><defs><linearGradient id="fg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${good?'#FFF0A8':'#FFF1EC'}"/><stop offset=".55" stop-color="${good?'#FFC233':'#FFC9B8'}"/><stop offset="1" stop-color="${good?'#F28A0C':'#E9826A'}"/></linearGradient></defs><polygon points="42,3 81,25.5 81,71.5 42,94 3,71.5 3,25.5" fill="url(#fg${i})" stroke="${good?'#C45A08':'#C9553C'}" stroke-width="5"/><polygon points="42,16 70,32 70,40 42,24 14,40 14,32" fill="#fff" opacity=".55"/>${good?'<path d="M28 50l10 10 19-21" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M42 38v18M42 66v1" stroke="#fff" stroke-width="8" stroke-linecap="round"/>'}</svg>`;
+  document.body.appendChild(el);
+  const an=el.animate([
+    {transform:`translate(${sx}px,${sy}px) scale(0) rotate(0deg)`,opacity:0},
+    {transform:`translate(${sx}px,${sy}px) scale(1.3) rotate(240deg)`,opacity:1,offset:.3},
+    {transform:`translate(${sx}px,${sy}px) scale(1.05) rotate(360deg)`,opacity:1,offset:.5},
+    {transform:`translate(${tx}px,${ty}px) scale(.46) rotate(720deg)`,opacity:1}],{duration:1400,easing:'cubic-bezier(.45,0,.3,1)'});
+  an.onfinish=()=>{el.remove();if($('#slots'))drawSlots(i)};
+}
+function fb(box,ok,txt,head){let f=box.querySelector('.fb');if(!f){f=document.createElement('div');box.appendChild(f)}f.className='fb '+(ok===null?'info':ok?'ok':'no');f.innerHTML=`<b class="h">${head||(ok?'Chính xác!':'Chưa đúng – xem giải thích nhé')}</b>${txt}`;}
+function markOk(i){const p=prog(cur.id);if(!p.ok.includes(i)){p.ok.push(i);saveP();updProg()}}
+function retryBtn(box,it,i){const a=document.createElement('div');a.className='acts';a.innerHTML='<button class="btn ghost" type="button">Làm lại câu này</button>';a.firstChild.onclick=()=>buildItem(it,i);box.appendChild(a)}
+function buildItem(it,i){
+  const box=$('#qcard .body');if(!box)return;box.innerHTML='';
+  if(it.t==='mc'){
+    const d=document.createElement('div');d.className='opts';
+    it.o.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=`<b>${'ABCD'[k]}.</b> ${o}`;
+      b.onclick=()=>{d.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('right')});const ok=k===it.a;if(!ok)b.classList.add('wrong');fb(box,ok,it.w);report(i,ok);if(!ok)retryBtn(box,it,i)};d.appendChild(b)});
+    box.appendChild(d);
+  }
+  if(it.t==='multi'){
+    const d=document.createElement('div');d.className='chips';const sel=new Set();
+    it.o.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=o;b.setAttribute('aria-pressed','false');b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('on');b.setAttribute('aria-pressed',sel.has(k))};d.appendChild(b)});
+    const a=document.createElement('div');a.className='acts';a.innerHTML='<button class="btn" type="button">Kiểm tra</button>';
+    a.firstChild.onclick=()=>{const ok=it.a.length===sel.size&&it.a.every(x=>sel.has(x));d.querySelectorAll('.chip').forEach((c,k)=>{c.disabled=true;c.classList.remove('on');if(it.a.includes(k))c.classList.add('right');else if(sel.has(k))c.classList.add('wrong')});a.remove();fb(box,ok,it.w);report(i,ok);if(!ok)retryBtn(box,it,i)};
+    box.append(d,a);
+  }
+  if(it.t==='order'){
+    const ans=document.createElement('div');ans.className='ans';const bank=document.createElement('div');bank.className='chips';const picked=[];
+    const draw=()=>{ans.innerHTML='';picked.forEach((k,n)=>{const c=document.createElement('button');c.type='button';c.className='chip on';c.dataset.n=n+1;c.innerHTML=it.o[k];c.onclick=()=>{picked.splice(n,1);draw()};ans.appendChild(c)});
+      bank.innerHTML='';order.forEach(k=>{if(picked.includes(k))return;const c=document.createElement('button');c.type='button';c.className='chip';c.innerHTML=it.o[k];c.onclick=()=>{picked.push(k);draw()};bank.appendChild(c)})};
+    const order=shuffle(it.o.map((_,k)=>k));draw();
+    const a=document.createElement('div');a.className='acts';a.innerHTML='<button class="btn" type="button">Kiểm tra</button>';
+    a.firstChild.onclick=()=>{if(picked.length<it.o.length){fb(box,null,'Hãy xếp hết tất cả các ý rồi kiểm tra nhé.','Còn thiếu ý');return}
+      const ok=picked.every((k,n)=>k===n);ans.querySelectorAll('.chip').forEach((c,n)=>{c.disabled=true;c.classList.remove('on');c.classList.add(picked[n]===n?'right':'wrong')});a.remove();
+      fb(box,ok,it.w+(ok?'':'<br><br><b>Thứ tự đúng:</b><ol>'+it.o.map(x=>'<li>'+x+'</li>').join('')+'</ol>'));report(i,ok);if(!ok)retryBtn(box,it,i)};
+    const lab=document.createElement('p');lab.className='note';lab.textContent='Chạm vào ý đã chọn để bỏ ra.';
+    box.append(ans,lab,bank,a);
+  }
+  if(it.t==='match'){
+    const rights=shuffle(it.pairs.map(p=>p[1]));const wrap=document.createElement('div');
+    it.pairs.forEach((p,k)=>{const r=document.createElement('div');r.className='mrow';r.innerHTML=`<div><b>${p[0]}</b></div><select aria-label="Ghép với ${p[0].replace(/<[^>]+>/g,'')}"><option value="">— Chọn —</option>${rights.map(x=>`<option>${x}</option>`).join('')}</select>`;wrap.appendChild(r)});
+    const a=document.createElement('div');a.className='acts';a.innerHTML='<button class="btn" type="button">Kiểm tra</button>';
+    a.firstChild.onclick=()=>{let ok=true;wrap.querySelectorAll('select').forEach((s,k)=>{const good=s.value===it.pairs[k][1];s.classList.add(good?'right':'wrong');s.disabled=true;if(!good)ok=false});a.remove();
+      fb(box,ok,it.w+(ok?'':'<br><br><b>Đáp án:</b><ul>'+it.pairs.map(p=>`<li>${p[0]} → ${p[1]}</li>`).join('')+'</ul>'));report(i,ok);if(!ok)retryBtn(box,it,i)};
+    box.append(wrap,a);
+  }
+  if(it.t==='write'){
+    const key=cur.id+':'+i;const ta=document.createElement('textarea');ta.placeholder='Viết câu trả lời của em ở đây…';ta.value=store.get('draft:'+key,'');
+    const wc=document.createElement('div');wc.className='wcount';
+    const cnt=()=>{const v=ta.value.trim();const s=v?v.split(/[.!?…]+(?=\s|$)/).filter(x=>x.trim().length>2).length:0;const w=v?v.split(/\s+/).length:0;wc.textContent=`${w} chữ`+(it.count?` · khoảng ${s} câu ${s>=5&&s<=7?'✓ đúng yêu cầu 5–7 câu':s?'(cần 5–7 câu)':''}`:'')};
+    ta.oninput=()=>{store.set('draft:'+key,ta.value);cnt()};cnt();
+    const a=document.createElement('div');a.className='acts';a.innerHTML='<button class="btn" type="button">Xem hướng dẫn & đáp án gợi ý</button>';
+    const sol=document.createElement('div');sol.className='hidden';
+    const tot=it.checks.reduce((s,c)=>s+c[1],0);
+    sol.innerHTML=`<div class="fb info"><b class="h">Tự chấm theo barem</b>Đọc lại bài của em và tích vào tiêu chí em đã đạt:<div class="checks">${it.checks.map((c,k)=>`<label><input type="checkbox" data-p="${c[1]}"><span>${c[0]}</span><span class="pt">${c[1]?'+'+String(c[1]).replace('.',','):'bắt buộc'}</span></label>`).join('')}</div><div class="self">Điểm tự chấm: <span class="sc">0</span> / ${String(tot).replace('.',',')}</div></div><div class="model"><b>Đáp án gợi ý</b> <span class="note">(em diễn đạt khác nhưng đủ ý vẫn được điểm)</span><br>${it.model}</div>`;
+    a.firstChild.onclick=()=>{sol.classList.toggle('hidden');a.firstChild.textContent=sol.classList.contains('hidden')?'Xem hướng dẫn & đáp án gợi ý':'Ẩn hướng dẫn';
+      if(!sol.classList.contains('hidden'))report(i,null)};
+    sol.addEventListener('change',()=>{let s=0;sol.querySelectorAll('input:checked').forEach(c=>s+=+c.dataset.p);sol.querySelector('.sc').textContent=(Math.round(s*100)/100).toString().replace('.',',')});
+    box.append(ta,wc,a,sol);
+  }
+}
+/* timer */
+let tmLeft=store.get('timer',5400),tmId=null;
+function initTimer(){const show=()=>{const m=Math.floor(tmLeft/60),s=tmLeft%60;$('#tmr').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`};show();
+  $('#tmGo').onclick=e=>{if(tmId){clearInterval(tmId);tmId=null;e.target.textContent='Tiếp tục'}else{e.target.textContent='Tạm dừng';tmId=setInterval(()=>{if(!$('#tmr')){clearInterval(tmId);tmId=null;return}tmLeft=Math.max(0,tmLeft-1);store.set('timer',tmLeft);show();if(!tmLeft){clearInterval(tmId);tmId=null;$('#tmr').textContent='Hết giờ!'}},1000)}};
+  $('#tmRs').onclick=()=>{clearInterval(tmId);tmId=null;tmLeft=5400;store.set('timer',tmLeft);show();$('#tmGo').textContent='Bắt đầu'};
+  if(tmId){clearInterval(tmId);tmId=null}
+}
+
+/* ---------- flashcards ---------- */
+let fi=0,deck=[];
+function renderCards(pane){
+  deck=cur.cards.map((c,k)=>k);fi=0;
+  pane.innerHTML=`<p class="lead" style="text-align:center;margin-inline:auto">Mặt trước là <b>câu hỏi / thử thách</b> – tự trả lời trong đầu rồi chạm để lật xem hướng dẫn. Đánh dấu “Đã thuộc” để lấp đầy ô mật.</p>
+  <div class="deck"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Lật thẻ"><div class="inner"><div class="face front"><div class="fin"><div class="ill" id="fill"></div><div class="lbl" id="fl1"></div><div class="ft" id="ff"></div><div class="hint">Chạm hoặc nhấn Space để lật</div></div></div><div class="face back"><div class="fin"><div class="ill sm" id="bill"></div><div class="lbl">HƯỚNG DẪN / ĐÁP ÁN</div><div class="bk" id="fbk"></div></div></div></div></div>
+  <div class="dots" id="dots"></div>
+  <div class="fnav"><button class="btn ghost" type="button" id="fPrev" aria-label="Thẻ trước">‹ Trước</button><button class="btn ghost" type="button" id="fShuf">Xáo thẻ</button><button class="btn" type="button" id="fKnow">Đã thuộc ✓</button><button class="btn ghost" type="button" id="fNext" aria-label="Thẻ sau">Sau ›</button></div></div>`;
+  const fc=$('#fc');fc.onclick=()=>fc.classList.toggle('flip');
+  fc.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fc.classList.toggle('flip')}};
+  $('#fPrev').onclick=()=>go(-1);$('#fNext').onclick=()=>go(1);
+  $('#fShuf').onclick=()=>{deck=shuffle(deck);fi=0;drawCard(1)};
+  $('#fKnow').onclick=()=>{const p=prog(cur.id);const k=deck[fi];const at=p.known.indexOf(k);if(at<0)p.known.push(k);else p.known.splice(at,1);saveP();updProg();drawCard();if(at<0)setTimeout(()=>go(1),350)};
+  drawCard();
+}
+function go(d){fi=(fi+d+deck.length)%deck.length;drawCard(d)}
+function drawCard(d){
+  const fc=$('#fc');if(!fc)return;fc.classList.remove('flip','swapR','swapL');if(d){void fc.offsetWidth;fc.classList.add(d<0?'swapL':'swapR')}const k=deck[fi];const c=cur.cards[k];const p=prog(cur.id);
+  const set=ILLSET[cur.id]||['bee'];const chal=/^Thử thách/.test(c[0]);
+  setTimeout(()=>{$('#ff').innerHTML=c[0];$('#fbk').innerHTML=c[1];$('#fill').innerHTML=ILL[chal?'target':set[k%set.length]];$('#bill').innerHTML=ILL[chal?'bulb':'jar']},120);
+  $('#fl1').textContent=`THẺ ${fi+1}/${deck.length}`+(p.known.includes(k)?' · ĐÃ THUỘC':'');
+  $('#fKnow').textContent=p.known.includes(k)?'Bỏ đánh dấu':'Đã thuộc ✓';
+  $('#dots').innerHTML=deck.map((x,n)=>`<i class="${p.known.includes(x)?'k':''} ${n===fi?'cur':''}"></i>`).join('');
+}
+
+/* ================= MOTION HELPERS ================= */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function moveInd(){const b=document.querySelector('.tab[aria-selected=true]'),ind=$('#tabInd');if(!b||!ind)return;ind.style.cssText=`left:${b.offsetLeft}px;top:${b.offsetTop}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px`}
+let revealObs=null;
+function reveal(root){if(RM||!('IntersectionObserver' in window))return;if(revealObs)revealObs.disconnect();
+  revealObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revealObs.unobserve(en.target)}}),{rootMargin:'0px 0px -40px 0px'});
+  root.querySelectorAll('.box,.acts').forEach((b,k)=>{b.classList.add('rv');b.style.transitionDelay=Math.min(k,3)*70+'ms';revealObs.observe(b)})}
+document.addEventListener('pointerdown',e=>{if(RM)return;const t=e.target.closest('.btn,.opt,.chip,.tab,.hx');if(!t||t.disabled)return;
+  const host=t.classList.contains('hx')?t.querySelector('.in'):t;const r=host.getBoundingClientRect();const d=Math.max(r.width,r.height)*2.2;
+  const sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;host.appendChild(sp);setTimeout(()=>sp.remove(),700)});
+
+/* ================= ROUTING & EVENTS ================= */
+function route(animate){const h=location.hash.slice(1);if(h&&T.some(t=>t.id===h))openTopic(h);else showMenu(animate)}
+addEventListener('hashchange',()=>{if(introDone)route()});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){const id=g.dataset.go,m=$('#menu');const nav=()=>{if(location.hash==='#'+id)openTopic(id);else location.hash=id};
+    if(!m.classList.contains('hidden')&&!RM){g.classList.add('picked');m.classList.add('leaving');setTimeout(nav,430)}else nav();return}
+  const tb=e.target.closest('[data-tab]');if(tb&&cur){tab=tb.dataset.tab;renderTab();window.scrollTo({top:0,behavior:'smooth'})}
+});
+$('#backBtn').onclick=()=>{if(location.hash)history.pushState('',document.title,location.pathname+location.search);showMenu(true)};
+$('#resetAll').onclick=e=>{const b=e.target;if(b.dataset.c){P={};saveP();tmLeft=5400;store.set('timer',5400);try{Object.keys(localStorage).filter(k=>k.startsWith('9h06:draft')).forEach(k=>localStorage.removeItem(k))}catch(x){}b.textContent='Đã xoá ✓';delete b.dataset.c;layoutHive()}else{b.dataset.c=1;b.textContent='Bấm lần nữa để xác nhận xoá'}};
+document.addEventListener('keydown',e=>{if(!$('#topic').classList.contains('hidden')&&tab==='cards'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!$('#menu').classList.contains('hidden'))layoutHive();moveInd()},150)});
+
+
+/* ================= CREDITS ================= */
+const TEAM=[['Lê Minh Trí','T'],['Ngô Chung Quân','Q'],['Phạm Quang Nhật','N'],['Phạm Đức Nguyên','N']];
+$('#team').innerHTML=TEAM.map(([n,c],k)=>`<div class="mem" style="--k:${k}"><div class="av"><span>${c}</span></div><div class="nm">${n}</div><div class="cl">9H06</div></div>`).join('');
+const cw=$('#credWrap');let credPrev=null;
+const credOpen=()=>{credPrev=document.activeElement;cw.classList.remove('open');void cw.offsetWidth;cw.classList.add('open');cw.setAttribute('aria-hidden','false');setTimeout(()=>$('#credX').focus(),50)};
+const credClose=()=>{cw.classList.remove('open');cw.setAttribute('aria-hidden','true');if(credPrev)credPrev.focus()};
+$('#credBtn').onclick=credOpen;$('#credX').onclick=credClose;
+cw.addEventListener('click',e=>{if(e.target===cw)credClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cw.classList.contains('open'))credClose()});
+
+/* start */
+buildComb();buildPara();
+const intro=$('#intro');intro.onclick=endIntro;intro.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')endIntro()};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+setTimeout(endIntro,reduce?600:3400);
+}
+</script>
+</body>
+</html>
